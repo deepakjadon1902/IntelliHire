@@ -1,0 +1,130 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Roboto+Slab:wght@400;600;700&display=swap");
+
+@tailwind base;
+  @tailwind components;
+  @tailwind utilities;
+
+  @layer base {
+    :root {
+      --background: 0 0% 100%;
+      --foreground: 222.2 84% 4.9%;
+
+      --brand-white-60: rgba(255, 255, 255, 0.6);
+      --brand-blue: #3b82f6;
+      --brand-royal: #1d4ed8;
+      --brand-navy: #0b1220;
+      --brand-black: #020617;
+      --brand-red: #ef4444;
+      --brand-gold: #f59e0b;
+      --brand-pro: #7c3aed;
+
+      --card: 0 0% 100%;
+      --card-foreground: 222.2 84% 4.9%;
+
+      --popover: 0 0% 100%;
+      --popover-foreground: 222.2 84% 4.9%;
+
+      --primary: 222.2 47.4% 11.2%;
+      --primary-foreground: 210 40% 98%;
+
+      --secondary: 210 40% 96.1%;
+      --secondary-foreground: 222.2 47.4% 11.2%;
+
+      --muted: 210 40% 96.1%;
+      --muted-foreground: 215.4 16.3% 46.9%;
+
+      --accent: 210 40% 96.1%;
+      --accent-foreground: 222.2 47.4% 11.2%;
+
+      --destructive: 0 84.2% 60.2%;
+      --destructive-foreground: 210 40% 98%;
+
+      --border: 214.3 31.8% 91.4%;
+      --input: 214.3 31.8% 91.4%;
+      --ring: 222.2 84% 4.9%;
+
+      --radius: 0.5rem;
+    }
+
+    .dark {
+      --background: 222.2 84% 4.9%;
+      --foreground: 210 40% 98%;
+
+      --card: 222.2 84% 4.9%;
+      --card-foreground: 210 40% 98%;
+
+      --popover: 222.2 84% 4.9%;
+      --popover-foreground: 210 40% 98%;
+
+      --primary: 210 40% 98%;
+      --primary-foreground: 222.2 47.4% 11.2%;
+
+      --secondary: 217.2 32.6% 17.5%;
+      --secondary-foreground: 210 40% 98%;
+
+      --muted: 217.2 32.6% 17.5%;
+      --muted-foreground: 215 20.2% 65.1%;
+
+      --accent: 217.2 32.6% 17.5%;
+      --accent-foreground: 210 40% 98%;
+
+      --destructive: 0 62.8% 30.6%;
+      --destructive-foreground: 210 40% 98%;
+
+      --border: 217.2 32.6% 17.5%;
+      --input: 217.2 32.6% 17.5%;
+      --ring: 212.7 26.8% 83.9%;
+    }
+  }
+
+  @layer base {
+    * {
+      @apply border-border;
+    }
+    body {
+      @apply bg-background text-foreground;
+      font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      font-size: 16px;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Space Grotesk", "Manrope", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 1.4rem + 3vw, 3.6rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      font-size: clamp(1.6rem, 1.1rem + 2vw, 2.6rem);
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+    }
+    h3 {
+      font-size: clamp(1.25rem, 1rem + 1.2vw, 2rem);
+      line-height: 1.2;
+    }
+    p {
+      font-size: clamp(0.98rem, 0.92rem + 0.2vw, 1.05rem);
+      line-height: 1.7;
+    }
+  }
+
+  @layer components {
+    .text-brand-muted {
+      color: var(--brand-white-60);
+    }
+    .bg-brand-navy {
+      background-color: var(--brand-navy);
+    }
+    .bg-brand-royal {
+      background-color: var(--brand-royal);
+    }
+    .border-brand-royal {
+      border-color: var(--brand-royal);
+    }
+    .text-brand-gold {
+      color: var(--brand-gold);
+    }
+  }
