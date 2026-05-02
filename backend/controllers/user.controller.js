@@ -21,11 +21,13 @@ const getClientUrl = () => process.env.CLIENT_URL || "http://localhost:5173";
 const issueAuthCookie = (res, userId) => {
     const tokenData = { userId };
     const token = jwt.sign(tokenData, process.env.SECRET_KEY, { expiresIn: "1d" });
+    const isProd = process.env.NODE_ENV === "production";
     return res.cookie("token", token, {
         maxAge: 1 * 24 * 60 * 60 * 1000,
         httpOnly: true,
-        sameSite: "strict",
-        secure: process.env.NODE_ENV === "production"
+        // Cross-site cookies (Render -> Vercel) need SameSite=None + Secure in production.
+        sameSite: isProd ? "none" : "lax",
+        secure: isProd
     });
 };
 export const register = async (req,res) =>{
@@ -136,7 +138,16 @@ export const login = async(req,res) => {
 
 export const logout = async (req,res) => {
     try{
-        return res.status(200).cookie("token", "",{maxAge:0}).json({
+        const isProd = process.env.NODE_ENV === "production";
+        return res
+          .status(200)
+          .cookie("token", "", {
+            maxAge: 0,
+            httpOnly: true,
+            sameSite: isProd ? "none" : "lax",
+            secure: isProd
+          })
+          .json({
             message:"Logged out successfully",
             success:true
         })
