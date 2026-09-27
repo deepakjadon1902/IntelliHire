@@ -133,50 +133,40 @@ const JobDescription = () => {
   }, [jobId, dispatch, user?._id])
 
   return (
-    <div className="min-h-screen text-white relative overflow-hidden bg-[#020617]">
-      <div className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(circle_at_top,_rgba(29,78,216,0.35),_rgba(2,6,23,0.9)_55%,_rgba(2,6,23,1)_100%)]" />
-      <div
-        className="pointer-events-none absolute inset-0 -z-10 opacity-20"
-        style={{
-          backgroundImage:
-            'linear-gradient(rgba(148,163,184,0.2) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.15) 1px, transparent 1px)',
-          backgroundSize: '70px 70px',
-        }}
-      />
-
+    <div className="workspace-page relative overflow-hidden">
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         <div className="flex flex-col sm:flex-row gap-2 sm:gap-4">
           <Button
             variant="outline"
             onClick={() => navigate('/jobs')}
-            className="text-xs sm:text-sm border-white/20 text-white bg-white/5 hover:bg-white/10 rounded-full px-4"
+            className="text-xs sm:text-sm workspace-secondary rounded-full px-4"
           >
             Back to jobs
           </Button>
           <Button
             variant="outline"
             onClick={() => navigate('/')}
-            className="text-xs sm:text-sm border-white/20 text-white bg-white/5 hover:bg-white/10 rounded-full px-4"
+            className="text-xs sm:text-sm workspace-secondary rounded-full px-4"
           >
             Home
           </Button>
         </div>
 
-        <section className="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-6 sm:p-8 shadow-[0_24px_60px_rgba(2,6,23,0.55)]">
+        <section className="workspace-panel p-6 sm:p-8">
           <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
             <div className="space-y-3">
-              <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-white/70 border border-white/10 bg-white/5 rounded-full px-3 py-1">
+              <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-black border border-[rgba(91,76,202,0.2)] bg-[rgba(91,76,202,0.1)] rounded-full px-3 py-1">
                 Job ID: {jobId}
               </div>
-              <h1 className="text-2xl sm:text-3xl font-semibold text-white">
+              <h1 className="text-2xl sm:text-3xl font-semibold text-black">
                 {singleJob?.title}
               </h1>
-              <div className="flex flex-wrap items-center gap-2 text-sm text-white/70">
+              <div className="flex flex-wrap items-center gap-2 text-sm workspace-copy">
                 <span className="inline-flex items-center gap-2">
-                  <Building2 className="w-4 h-4 text-blue-300" />
+                  <Building2 className="w-4 h-4 workspace-icon" />
                   {singleJob?.company?.name || 'Company'}
                 </span>
-                <span className="text-white/40">•</span>
+                <span className="workspace-muted">&middot;</span>
                 <span className="inline-flex items-center gap-2">
                   <MapPin className="w-4 h-4 text-emerald-300" />
                   {singleJob?.location}
@@ -184,34 +174,34 @@ const JobDescription = () => {
               </div>
 
               <div className="flex flex-wrap items-center gap-2 pt-2">
-                <Badge className="text-[11px] font-semibold bg-white/10 text-white border border-white/10">
+                <Badge className="text-[11px] font-semibold border border-[var(--color-border)] bg-[rgba(145,134,225,0.12)] text-black">
                   {singleJob?.position} Positions
                 </Badge>
-                <Badge className="text-[11px] font-semibold bg-white/10 text-white border border-white/10">
+                <Badge className="text-[11px] font-semibold border border-[rgba(91,76,202,0.22)] bg-[rgba(91,76,202,0.1)] text-black">
                   {singleJob?.jobType}
                 </Badge>
-                <Badge className="text-[11px] font-semibold bg-white/10 text-white border border-white/10">
+                <Badge className="text-[11px] font-semibold border border-[var(--color-border)] bg-[rgba(145,134,225,0.12)] text-black">
                   {singleJob?.salary} LPA
                 </Badge>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-4 sm:p-5 w-full lg:w-[280px] space-y-3">
-              <div className="flex items-center justify-between text-sm text-white/70">
+            <div className="rounded-lg border border-[var(--color-border)] bg-white/70 p-4 sm:p-5 w-full lg:w-[280px] space-y-3">
+              <div className="flex items-center justify-between text-sm workspace-copy">
                 <span className="inline-flex items-center gap-2">
                   <Users className="w-4 h-4 text-emerald-300" />
                   Applicants
                 </span>
-                <span className="text-white">
+                <span className="text-black">
                   {singleJob?.applications?.length || 0}
                 </span>
               </div>
-              <div className="flex items-center justify-between text-sm text-white/70">
+              <div className="flex items-center justify-between text-sm workspace-copy">
                 <span className="inline-flex items-center gap-2">
-                  <Calendar className="w-4 h-4 text-blue-300" />
+                  <Calendar className="w-4 h-4 workspace-icon" />
                   Posted
                 </span>
-                <span className="text-white">
+                <span className="text-black">
                   {singleJob?.createdAt?.split('T')[0]}
                 </span>
               </div>
@@ -220,8 +210,8 @@ const JobDescription = () => {
                 disabled={isApplied}
                 className={`w-full rounded-xl text-sm ${
                   isApplied
-                    ? 'bg-slate-700 text-white cursor-not-allowed'
-                    : 'bg-blue-600 hover:bg-blue-700 text-white shadow-[0_16px_40px_rgba(37,99,235,0.4)]'
+                    ? 'bg-[rgba(13,11,28,0.34)] text-white cursor-not-allowed'
+                    : 'workspace-primary'
                 }`}
               >
                 {isApplied ? 'Already Applied' : 'Apply Now'}
@@ -230,19 +220,31 @@ const JobDescription = () => {
           </div>
         </section>
 
+        <section className="grid gap-3 md:grid-cols-3">
+          {[
+            'Review responsibilities and required skills before applying.',
+            'Use a current resume that highlights relevant work and outcomes.',
+            'Keep contact details accurate so recruiters can follow up quickly.',
+          ].map((item) => (
+            <div key={item} className="rounded-lg border border-[var(--color-border)] bg-white/70 p-4">
+              <p className="text-sm leading-6 workspace-copy">{item}</p>
+            </div>
+          ))}
+        </section>
+
         <section className="grid lg:grid-cols-[1.4fr_0.6fr] gap-6">
           <div className="space-y-6">
-            <div className="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-6 sm:p-8">
-              <h2 className="text-lg font-semibold text-white mb-3">
+            <div className="workspace-panel p-6 sm:p-8">
+              <h2 className="text-lg font-semibold text-black mb-3">
                 Role Overview
               </h2>
-              <p className="text-sm sm:text-base text-white/80 leading-relaxed">
+              <p className="text-sm sm:text-base workspace-copy leading-relaxed">
                 {singleJob?.description}
               </p>
             </div>
 
-            <div className="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-6 sm:p-8">
-              <h2 className="text-lg font-semibold text-white mb-4">
+            <div className="workspace-panel p-6 sm:p-8">
+              <h2 className="text-lg font-semibold text-black mb-4">
                 Key Responsibilities & Requirements
               </h2>
               {requirements.length > 0 ? (
@@ -250,7 +252,7 @@ const JobDescription = () => {
                   {requirements.map((item, idx) => (
                     <div
                       key={`${item}-${idx}`}
-                      className="flex items-start gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white/80"
+                      className="flex items-start gap-2 rounded-lg border border-[var(--color-border)] bg-white/70 px-4 py-3 text-sm workspace-copy"
                     >
                       <CheckCircle className="w-4 h-4 text-emerald-300 mt-0.5" />
                       <span>{item}</span>
@@ -258,7 +260,7 @@ const JobDescription = () => {
                   ))}
                 </div>
               ) : (
-                <p className="text-sm text-white/70">
+                <p className="text-sm text-white">
                   Requirements will be shared by the recruiter.
                 </p>
               )}
@@ -266,24 +268,24 @@ const JobDescription = () => {
           </div>
 
           <div className="space-y-6 lg:sticky lg:top-24 h-fit">
-            <div className="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-6">
-              <h3 className="text-base font-semibold text-white mb-4">
+            <div className="workspace-panel p-6">
+              <h3 className="text-base font-semibold text-black mb-4">
                 Job Overview
               </h3>
-              <div className="space-y-3 text-sm text-white/80">
+              <div className="space-y-3 text-sm workspace-copy">
                 <div className="flex items-center justify-between">
                   <span className="inline-flex items-center gap-2">
                     <DollarSign className="w-4 h-4 text-emerald-300" />
                     Salary
                   </span>
-                  <span className="text-white">{singleJob?.salary} LPA</span>
+                  <span className="text-black">{singleJob?.salary} LPA</span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="inline-flex items-center gap-2">
-                    <Clock className="w-4 h-4 text-blue-300" />
+                    <Clock className="w-4 h-4 workspace-icon" />
                     Experience
                   </span>
-                  <span className="text-white">
+                  <span className="text-black">
                     {singleJob?.experience} yrs
                   </span>
                 </div>
@@ -292,25 +294,25 @@ const JobDescription = () => {
                     <Layers className="w-4 h-4 text-purple-300" />
                     Job Type
                   </span>
-                  <span className="text-white">{singleJob?.jobType}</span>
+                  <span className="text-black">{singleJob?.jobType}</span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="inline-flex items-center gap-2">
                     <Users className="w-4 h-4 text-amber-300" />
                     Positions
                   </span>
-                  <span className="text-white">{singleJob?.position}</span>
+                  <span className="text-black">{singleJob?.position}</span>
                 </div>
               </div>
             </div>
 
-            <div className="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-6">
-              <h3 className="text-base font-semibold text-white mb-4">
+            <div className="workspace-panel p-6">
+              <h3 className="text-base font-semibold text-black mb-4">
                 Hiring Contact
               </h3>
-              <div className="space-y-3 text-sm text-white/80">
+              <div className="space-y-3 text-sm workspace-copy">
                 <div className="flex items-center gap-2">
-                  <Building2 className="w-4 h-4 text-blue-300" />
+                  <Building2 className="w-4 h-4 workspace-icon" />
                   <span>{singleJob?.company?.name || 'Company'}</span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -318,7 +320,7 @@ const JobDescription = () => {
                   <span>{singleJob?.created_by?.fullname || 'Hiring Manager'}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Mail className="w-4 h-4 text-blue-300" />
+                  <Mail className="w-4 h-4 workspace-icon" />
                   <span>{singleJob?.created_by?.email || 'recruiter@company.com'}</span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -336,14 +338,14 @@ const JobDescription = () => {
 
         <Dialog open={open}>
           <DialogContent
-            className="sm:max-w-[540px] border border-white/15 bg-white/10 backdrop-blur-2xl shadow-[0_24px_70px_rgba(15,23,42,0.95)]"
+            className="sm:max-w-[540px] border border-[var(--color-border)] bg-[var(--color-background)] text-black"
             onInteractOutside={() => setOpen(false)}
           >
             <DialogHeader>
-              <DialogTitle className="text-lg text-white">
+              <DialogTitle className="text-lg text-black">
                 Apply for {singleJob?.title}
               </DialogTitle>
-              <p className="text-xs text-white/70 mt-1">
+              <p className="text-xs workspace-copy mt-1">
                 Share your details and upload your latest resume (PDF).
               </p>
             </DialogHeader>
@@ -353,19 +355,19 @@ const JobDescription = () => {
                 <div className="grid grid-cols-4 items-center gap-3">
                   <Label
                     htmlFor="fullName"
-                    className="text-right text-xs sm:text-sm text-white/80 flex items-center justify-end gap-2"
+                    className="text-right text-xs sm:text-sm workspace-copy flex items-center justify-end gap-2"
                   >
-                    <User className="w-3.5 h-3.5 text-blue-300" />
+                    <User className="w-3.5 h-3.5 workspace-icon" />
                     Full Name
                   </Label>
                   <div className="col-span-3 relative">
-                    <User className="w-4 h-4 text-blue-300/80 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <User className="w-4 h-4 workspace-icon absolute left-3 top-1/2 -translate-y-1/2" />
                     <Input
                       id="fullName"
                       name="fullName"
                       value={form.fullName}
                       onChange={onChange}
-                      className="col-span-3 bg-black/50 border border-white/10 text-sm text-white placeholder:text-white/60 focus-visible:ring-2 focus-visible:ring-blue-500 rounded-[10px] pl-10"
+                      className="col-span-3 workspace-input text-sm focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] rounded-[10px] pl-10"
                       required
                     />
                   </div>
@@ -374,20 +376,20 @@ const JobDescription = () => {
                 <div className="grid grid-cols-4 items-center gap-3">
                   <Label
                     htmlFor="email"
-                    className="text-right text-xs sm:text-sm text-white/80 flex items-center justify-end gap-2"
+                    className="text-right text-xs sm:text-sm workspace-copy flex items-center justify-end gap-2"
                   >
-                    <Mail className="w-3.5 h-3.5 text-blue-300" />
+                    <Mail className="w-3.5 h-3.5 workspace-icon" />
                     Email
                   </Label>
                   <div className="col-span-3 relative">
-                    <Mail className="w-4 h-4 text-blue-300/80 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <Mail className="w-4 h-4 workspace-icon absolute left-3 top-1/2 -translate-y-1/2" />
                     <Input
                       id="email"
                       name="email"
                       type="email"
                       value={form.email}
                       onChange={onChange}
-                      className="col-span-3 bg-black/50 border border-white/10 text-sm text-white placeholder:text-white/60 focus-visible:ring-2 focus-visible:ring-blue-500 rounded-[10px] pl-10"
+                      className="col-span-3 workspace-input text-sm focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] rounded-[10px] pl-10"
                       required
                     />
                   </div>
@@ -396,19 +398,19 @@ const JobDescription = () => {
                 <div className="grid grid-cols-4 items-center gap-3">
                   <Label
                     htmlFor="phoneNumber"
-                    className="text-right text-xs sm:text-sm text-white/80 flex items-center justify-end gap-2"
+                    className="text-right text-xs sm:text-sm workspace-copy flex items-center justify-end gap-2"
                   >
-                    <Phone className="w-3.5 h-3.5 text-blue-300" />
+                    <Phone className="w-3.5 h-3.5 workspace-icon" />
                     Phone
                   </Label>
                   <div className="col-span-3 relative">
-                    <Phone className="w-4 h-4 text-blue-300/80 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <Phone className="w-4 h-4 workspace-icon absolute left-3 top-1/2 -translate-y-1/2" />
                     <Input
                       id="phoneNumber"
                       name="phoneNumber"
                       value={form.phoneNumber}
                       onChange={onChange}
-                      className="col-span-3 bg-black/50 border border-white/10 text-sm text-white placeholder:text-white/60 focus-visible:ring-2 focus-visible:ring-blue-500 rounded-[10px] pl-10"
+                      className="col-span-3 workspace-input text-sm focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] rounded-[10px] pl-10"
                       required
                     />
                   </div>
@@ -417,20 +419,20 @@ const JobDescription = () => {
                 <div className="grid grid-cols-4 items-center gap-3">
                   <Label
                     htmlFor="coverLetter"
-                    className="text-right text-xs sm:text-sm text-white/80 flex items-center justify-end gap-2"
+                    className="text-right text-xs sm:text-sm workspace-copy flex items-center justify-end gap-2"
                   >
-                    <MessageSquare className="w-3.5 h-3.5 text-blue-300" />
+                    <MessageSquare className="w-3.5 h-3.5 workspace-icon" />
                     Cover Letter
                   </Label>
                   <div className="col-span-3 relative">
-                    <MessageSquare className="w-4 h-4 text-blue-300/80 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <MessageSquare className="w-4 h-4 workspace-icon absolute left-3 top-1/2 -translate-y-1/2" />
                     <Input
                       id="coverLetter"
                       name="coverLetter"
                       value={form.coverLetter}
                       onChange={onChange}
                       placeholder="Why are you a great fit?"
-                      className="col-span-3 bg-black/50 border border-white/10 text-sm text-white placeholder:text-white/60 focus-visible:ring-2 focus-visible:ring-blue-500 rounded-[10px] pl-10"
+                      className="col-span-3 workspace-input text-sm focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] rounded-[10px] pl-10"
                     />
                   </div>
                 </div>
@@ -438,9 +440,9 @@ const JobDescription = () => {
                 <div className="grid grid-cols-4 items-center gap-3">
                   <Label
                     htmlFor="resume"
-                    className="text-right text-xs sm:text-sm text-white/80 flex items-center justify-end gap-2"
+                    className="text-right text-xs sm:text-sm workspace-copy flex items-center justify-end gap-2"
                   >
-                    <FileText className="w-3.5 h-3.5 text-blue-300" />
+                    <FileText className="w-3.5 h-3.5 workspace-icon" />
                     Resume (PDF)
                   </Label>
                   <Input
@@ -449,7 +451,7 @@ const JobDescription = () => {
                     type="file"
                     accept="application/pdf"
                     onChange={onFileChange}
-                    className="col-span-3 bg-black/50 border border-white/10 text-sm text-white file:text-xs file:font-medium file:text-white focus-visible:ring-2 focus-visible:ring-blue-500 rounded-[10px]"
+                    className="col-span-3 workspace-input text-sm file:text-xs file:font-medium file:text-black focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] rounded-[10px]"
                   />
                 </div>
               </div>
@@ -457,7 +459,7 @@ const JobDescription = () => {
               <DialogFooter className="mt-2">
                 <Button
                   type="submit"
-                  className="w-full bg-blue-600 hover:bg-blue-700 text-white text-sm rounded-xl"
+                  className="w-full workspace-primary text-sm rounded-xl"
                 >
                   Submit Application
                 </Button>

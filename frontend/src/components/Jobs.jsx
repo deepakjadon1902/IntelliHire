@@ -6,7 +6,8 @@ import { useSelector } from 'react-redux'
 import { motion } from 'framer-motion'
 import useGetAllJobs from '@/hooks/useGetAllJobs'
 import { Input } from './ui/input'
-import { Search, Briefcase, Sparkles, SlidersHorizontal } from 'lucide-react'
+import { Search, Briefcase, SlidersHorizontal } from 'lucide-react'
+import FlipFadeText from './ui/flip-fade-text'
 
 const INDIA_STATES = [
   'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Goa', 'Gujarat',
@@ -173,78 +174,67 @@ const Jobs = () => {
   }, [allJobs, searchedQuery, searchText, filters])
 
   return (
-    <div className="min-h-screen bg-[#020617] text-white flex flex-col">
+    <div className="app-shell flex flex-col">
       <Navbar />
 
-      <div className="relative flex-1 overflow-hidden">
-        <div
-          className="pointer-events-none absolute inset-0 -z-20 opacity-75"
-          style={{
-            backgroundImage: "url('/assets/brand/jobs-tech-4k.jpg')",
-            backgroundSize: 'cover',
-            backgroundPosition: 'center'
-          }}
-        />
-        {/* glass / 3D background with blue, red, green accents */}
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(29,78,216,0.5)_0,_rgba(2,6,23,0.55)_45%,_rgba(0,0,0,0.75)_100%)] -z-10" />
-        <div className="pointer-events-none absolute -top-32 right-[-10%] h-60 w-60 rounded-full bg-[#1d4ed8] blur-3xl opacity-30 -z-10" />
-        <div className="pointer-events-none absolute -bottom-32 left-[-10%] h-60 w-60 rounded-full bg-emerald-500 blur-3xl opacity-25 -z-10" />
-        <div className="pointer-events-none absolute top-1/2 -translate-y-1/2 right-1/4 h-40 w-40 rounded-full bg-red-500 blur-3xl opacity-20 -z-10" />
+      <div className="relative flex-1 overflow-hidden bg-[var(--color-background)]">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(145,134,225,0.24),transparent_34rem)]" />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-          {/* header */}
+        <div className="app-container relative z-10 py-8 sm:py-10">
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-6">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-white/70 border border-white/10 bg-white/5 rounded-full px-3 py-1">
-                <Sparkles className="w-3.5 h-3.5 text-blue-300" />
-                curated matches
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-semibold text-white">
+              <p className="section-kicker">Curated matches</p>
+              <h1 className="text-2xl font-bold text-black sm:text-3xl">
                 Find roles aligned to your strengths
               </h1>
-              <p className="text-xs sm:text-sm text-slate-300">
+              <FlipFadeText
+                words={['ROLE FIT', 'SKILLS', 'LOCATION', 'SALARY']}
+                interval={2300}
+                className="justify-start"
+                textClassName="text-xl font-bold text-black sm:text-2xl"
+                letterDuration={0.4}
+                staggerDelay={0.045}
+                exitStaggerDelay={0.025}
+              />
+              <p className="max-w-2xl text-sm leading-6 text-black">
+                Search by skill, company, role, location, or work type. IntelliHire keeps
+                job discovery focused on the details candidates compare most.
+              </p>
+              <p className="text-xs sm:text-sm text-black">
                 Showing{' '}
-                <span className="font-semibold text-[#93c5fd]">
+                <span className="font-semibold text-black">
                   {filterJobs.length}
                 </span>{' '}
                 role{filterJobs.length !== 1 && 's'} based on your filters.
               </p>
             </div>
 
-            <div className="inline-flex items-center gap-2 text-[11px] sm:text-xs text-slate-200 bg-white/5 border border-white/10 rounded-full px-3 py-1 backdrop-blur-lg">
-              <span className="inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-              <span>Verified openings</span>
-              <span className="inline-flex h-2 w-2 rounded-full bg-red-500 ml-3" />
-              <span>Act fast</span>
-            </div>
+            <p className="text-xs text-black">Updated from recruiter-posted openings.</p>
           </div>
           <div className="mb-6">
             <div className="relative">
-              <Search className="w-4 h-4 text-blue-300 absolute left-4 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-black absolute left-4 top-1/2 -translate-y-1/2" />
               <Input
                 value={searchText}
                 onChange={(e) => setSearchText(e.target.value)}
                 placeholder="Search roles, skills, companies, locations..."
-                className="border-white/20 bg-white/5 text-white placeholder:text-slate-400 pl-11 h-11 rounded-full"
+                className="h-11 rounded-lg border-[var(--color-border)] bg-white/86 pl-11 text-black placeholder:text-black"
               />
-              <div className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[11px] text-white/60 border border-white/10 bg-white/5 rounded-full px-2 py-1 inline-flex items-center gap-1">
-                <SlidersHorizontal className="w-3.5 h-3.5" />
+              <div className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[11px] text-black border border-[var(--color-border)] bg-white/72 rounded-full px-2 py-1 inline-flex items-center gap-1">
+                <SlidersHorizontal className="h-3.5 w-3.5" />
                 Filters
               </div>
             </div>
           </div>
 
-          {/* layout: sidebar + job list */}
           <div className="flex flex-col lg:flex-row gap-5">
-            {/* filter sidebar */}
             <div className="lg:w-1/4 xl:w-1/5">
               <div
                 className="
-                  rounded-2xl
-                  border border-white/10
-                  bg-white/10
+                  rounded-lg
+                  border border-[var(--color-border)]
+                  bg-white/78
                   backdrop-blur-xl
-                  shadow-[0_18px_40px_rgba(15,23,42,0.9)]
                   p-4 sm:p-5
                   lg:sticky lg:top-24
                 "
@@ -257,12 +247,11 @@ const Jobs = () => {
               </div>
             </div>
 
-            {/* jobs list */}
             {filterJobs.length <= 0 ? (
               <div className="flex-1 flex items-center justify-center">
                 <div className="text-center space-y-2">
-                  <Briefcase className="w-8 h-8 text-white/40 mx-auto" />
-                  <p className="text-sm sm:text-base text-slate-300">
+                  <Briefcase className="w-8 h-8 text-[var(--color-secondary)] mx-auto" />
+                  <p className="text-sm sm:text-base text-black">
                     No matches yet. Adjust filters to uncover the best fit.
                   </p>
                 </div>

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
-import { Briefcase, Home, LogOut, Menu, Search, User2, X } from 'lucide-react'
+import { LogOut, Menu, User2, X } from 'lucide-react'
 import axios from 'axios'
 import { toast } from 'sonner'
 import { USER_API_END_POINT } from '@/utils/constant'
@@ -28,90 +28,62 @@ const Navbar = () => {
     }
   }
 
+  const navLinks = user?.role === 'recruiter'
+    ? [
+        { label: 'Companies', to: '/admin/companies' },
+        { label: 'Jobs', to: '/admin/jobs' },
+      ]
+    : [
+        { label: 'Home', to: '/' },
+        { label: 'Jobs', to: '/jobs' },
+        { label: 'Browse', to: '/browse' },
+      ]
+
   const closeMobileMenu = () => setIsMobileMenuOpen(false)
 
   return (
-    <nav className="relative bg-black border-b-2 border-gray-800 z-50">
-      <div className="flex items-center justify-between mx-auto max-w-7xl h-16 sm:h-20 px-4 sm:px-6 lg:px-8">
-        <Link to="/" className="flex items-center gap-2">
-          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-blue-900 to-blue-950 flex items-center justify-center border-2 border-blue-700 overflow-hidden">
-            <img
-              src="/IntelliHire-logo.jpeg"
-              alt="IntelliHire logo"
-              className="w-full h-full object-cover"
-            />
-          </div>
-          <h1 className="text-xl sm:text-2xl font-black text-white">
-            Intelli
-            <span className="bg-gradient-to-r from-blue-400 to-blue-600 bg-clip-text text-transparent">
-              Hire
-            </span>
-          </h1>
+    <nav className="fixed inset-x-0 top-0 z-50 border-b border-transparent bg-transparent text-black">
+      <div className="app-container flex h-16 items-center justify-between">
+        <Link to="/" className="flex items-center gap-3" onClick={closeMobileMenu}>
+          <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg border border-white/10 bg-white">
+            <img src="/IntelliHire-logo.jpeg" alt="IntelliHire logo" className="h-full w-full object-cover" />
+          </span>
+          <span className="text-lg font-bold tracking-normal">
+            Intelli<span className="text-black">Hire</span>
+          </span>
         </Link>
 
-        <div className="hidden md:flex items-center gap-10">
-          <ul className="flex font-semibold items-center gap-6">
-            {user?.role === 'recruiter' ? (
-              <>
-                <li>
-                  <Link to="/admin/companies" className="text-gray-300 hover:text-blue-400 transition-colors flex items-center gap-2">
-                    <Briefcase className="w-4 h-4" />
-                    Companies
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/admin/jobs" className="text-gray-300 hover:text-blue-400 transition-colors flex items-center gap-2">
-                    <Search className="w-4 h-4" />
-                    Jobs
-                  </Link>
-                </li>
-              </>
-            ) : (
-              <>
-                <li>
-                  <Link to="/" className="text-gray-300 hover:text-blue-400 transition-colors flex items-center gap-2">
-                    <Home className="w-4 h-4" />
-                    Home
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/jobs" className="text-gray-300 hover:text-blue-400 transition-colors flex items-center gap-2">
-                    <Briefcase className="w-4 h-4" />
-                    Jobs
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/browse" className="text-gray-300 hover:text-blue-400 transition-colors flex items-center gap-2">
-                    <Search className="w-4 h-4" />
-                    Browse
-                  </Link>
-                </li>
-              </>
-            )}
-          </ul>
+        <div className="hidden items-center gap-8 md:flex">
+          <div className="flex items-center gap-6">
+            {navLinks.map((link) => (
+              <Link key={link.to} to={link.to} className="text-sm font-medium text-black transition hover:text-black">
+                {link.label}
+              </Link>
+            ))}
+          </div>
 
           {!user ? (
-            <div className="flex items-center gap-3">
-              <Link to="/login" className="px-5 py-2 rounded-xl bg-gray-800 text-white font-bold border-2 border-gray-700 text-sm">
+            <div className="flex items-center gap-2">
+              <Link to="/login" className="rounded-lg px-4 py-2 text-sm font-semibold text-black transition hover:bg-[rgba(91,76,202,0.1)]">
                 Login
               </Link>
-              <Link to="/signup" className="px-5 py-2 rounded-xl bg-blue-900 text-white font-bold border-2 border-blue-700 text-sm">
-                Signup
+              <Link to="/signup" className="rounded-lg bg-[var(--color-primary)] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#4f41bd]">
+                Sign up
               </Link>
             </div>
           ) : (
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
               {user.role === 'employee' && (
-                <Link to="/profile" className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gray-800 text-white border border-gray-700 text-sm">
-                  <User2 className="w-4 h-4 text-blue-400" />
+                <Link to="/profile" className="inline-flex items-center gap-2 rounded-lg border border-[var(--color-border)] px-3 py-2 text-sm font-medium text-black transition hover:bg-[rgba(91,76,202,0.1)]">
+                  <User2 className="h-4 w-4" />
                   Profile
                 </Link>
               )}
               <button
                 onClick={logoutHandler}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gray-800 text-white border border-gray-700 text-sm"
+                className="inline-flex items-center gap-2 rounded-lg border border-[var(--color-border)] px-3 py-2 text-sm font-medium text-black transition hover:bg-[rgba(91,76,202,0.1)]"
               >
-                <LogOut className="w-4 h-4 text-red-400" />
+                <LogOut className="h-4 w-4" />
                 Logout
               </button>
             </div>
@@ -120,48 +92,48 @@ const Navbar = () => {
 
         <button
           onClick={() => setIsMobileMenuOpen(prev => !prev)}
-          className="md:hidden w-10 h-10 rounded-xl bg-gray-800 border-2 border-gray-700 flex items-center justify-center"
+          className="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--color-border)] text-black md:hidden"
+          aria-label="Toggle menu"
         >
-          {isMobileMenuOpen ? <X className="w-5 h-5 text-white" /> : <Menu className="w-5 h-5 text-white" />}
+          {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
       {isMobileMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 right-0 bg-gray-900 border-b-2 border-gray-800">
-          <div className="px-4 py-6 space-y-3">
-            {user?.role === 'recruiter' ? (
-              <>
-                <Link to="/admin/companies" onClick={closeMobileMenu} className="block px-4 py-3 rounded-xl bg-gray-800 text-white">Companies</Link>
-                <Link to="/admin/jobs" onClick={closeMobileMenu} className="block px-4 py-3 rounded-xl bg-gray-800 text-white">Jobs</Link>
-              </>
-            ) : (
-              <>
-                <Link to="/" onClick={closeMobileMenu} className="block px-4 py-3 rounded-xl bg-gray-800 text-white">Home</Link>
-                <Link to="/jobs" onClick={closeMobileMenu} className="block px-4 py-3 rounded-xl bg-gray-800 text-white">Jobs</Link>
-                <Link to="/browse" onClick={closeMobileMenu} className="block px-4 py-3 rounded-xl bg-gray-800 text-white">Browse</Link>
-              </>
-            )}
+        <div className="border-t border-[var(--color-border)] bg-white md:hidden">
+          <div className="app-container space-y-2 py-4">
+            {navLinks.map((link) => (
+              <Link key={link.to} to={link.to} onClick={closeMobileMenu} className="block rounded-lg px-3 py-3 text-sm font-medium text-black hover:bg-[rgba(91,76,202,0.1)]">
+                {link.label}
+              </Link>
+            ))}
 
             {!user ? (
-              <>
-                <Link to="/login" onClick={closeMobileMenu} className="block px-4 py-3 rounded-xl bg-gray-800 text-white">Login</Link>
-                <Link to="/signup" onClick={closeMobileMenu} className="block px-4 py-3 rounded-xl bg-blue-900 text-white">Signup</Link>
-              </>
+              <div className="grid grid-cols-2 gap-2 pt-2">
+                <Link to="/login" onClick={closeMobileMenu} className="rounded-lg border border-[var(--color-border)] px-3 py-3 text-center text-sm font-semibold text-black">
+                  Login
+                </Link>
+                <Link to="/signup" onClick={closeMobileMenu} className="rounded-lg bg-[var(--color-primary)] px-3 py-3 text-center text-sm font-semibold text-white">
+                  Sign up
+                </Link>
+              </div>
             ) : (
-              <>
+              <div className="space-y-2 pt-2">
                 {user.role === 'employee' && (
-                  <Link to="/profile" onClick={closeMobileMenu} className="block px-4 py-3 rounded-xl bg-gray-800 text-white">Profile</Link>
+                  <Link to="/profile" onClick={closeMobileMenu} className="block rounded-lg border border-[var(--color-border)] px-3 py-3 text-sm font-medium text-black">
+                    Profile
+                  </Link>
                 )}
                 <button
                   onClick={() => {
                     closeMobileMenu()
                     logoutHandler()
                   }}
-                  className="w-full text-left px-4 py-3 rounded-xl bg-gray-800 text-white"
+                  className="w-full rounded-lg border border-[var(--color-border)] px-3 py-3 text-left text-sm font-medium text-black"
                 >
                   Logout
                 </button>
-              </>
+              </div>
             )}
           </div>
         </div>

@@ -1,140 +1,171 @@
-import React, { useState } from 'react'
-import { Search, Briefcase, TrendingUp, Users } from 'lucide-react'
+import React, { useEffect, useRef, useState } from 'react'
+import { Search, ArrowRight, Briefcase, ShieldCheck, Users } from 'lucide-react'
 import { useDispatch } from 'react-redux'
 import { setSearchedQuery } from '@/redux/jobSlice'
 import { useNavigate } from 'react-router-dom'
 import { Input } from './ui/input'
 import { Button } from './ui/button'
+import FlipFadeText from './ui/flip-fade-text'
+
+const highlights = [
+  {
+    icon: Briefcase,
+    label: 'Clear job posts',
+    value: 'Role, skills, salary, location',
+    query: 'full stack developer',
+  },
+  {
+    icon: ShieldCheck,
+    label: 'Evidence-led profiles',
+    value: 'Resume, skills, projects',
+    query: 'resume skills projects',
+  },
+  {
+    icon: Users,
+    label: 'Focused shortlists',
+    value: 'recruiter hiring shortlist',
+    query: 'recruiter hiring',
+  },
+]
+
+const heroVideos = [
+  '/assets/herosection/hiring.mp4',
+  '/assets/herosection/job.mp4',
+  '/assets/herosection/career.mp4',
+  '/assets/herosection/final.mp4',
+]
 
 const HeroSection = () => {
-    const [query, setQuery] = useState("");
-    const dispatch = useDispatch();
-    const navigate = useNavigate();
+  const [query, setQuery] = useState('')
+  const [activeVideoIndex, setActiveVideoIndex] = useState(0)
+  const videoRef = useRef(null)
+  const dispatch = useDispatch()
+  const navigate = useNavigate()
 
-    const searchJobHandler = () => {
-        dispatch(setSearchedQuery(query.trim().split(/\s+/).filter(Boolean).join('|')));
-        navigate("/jobs");
+  const runSearch = (value = query) => {
+    const normalizedQuery = value.trim().split(/\s+/).filter(Boolean).join('|')
+    dispatch(setSearchedQuery(normalizedQuery))
+    navigate('/jobs')
+  }
+
+  const searchJobHandler = (e) => {
+    e?.preventDefault()
+    runSearch()
+  }
+
+  const highlightClickHandler = (item) => {
+    setQuery(item.query)
+    runSearch(item.query)
+  }
+
+  const playNextVideo = () => {
+    setActiveVideoIndex((current) => (current + 1) % heroVideos.length)
+  }
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+
+    video.load()
+    const playPromise = video.play()
+    if (playPromise?.catch) {
+      playPromise.catch(() => {})
     }
+  }, [activeVideoIndex])
 
-    const handleKeyPress = (e) => {
-        if (e.key === 'Enter') {
-            searchJobHandler();
-        }
-    }
+  return (
+    <section className="relative overflow-hidden bg-white text-black">
+      <video
+        ref={videoRef}
+        key={heroVideos[activeVideoIndex]}
+        className="absolute inset-0 h-full w-full object-cover"
+        autoPlay
+        muted
+        playsInline
+        preload="auto"
+        onEnded={playNextVideo}
+        style={{ filter: 'brightness(1.08) saturate(1.05) contrast(1.04)' }}
+      >
+        <source src={heroVideos[activeVideoIndex]} type="video/mp4" />
+      </video>
+      <div className="absolute inset-0 bg-gradient-to-r from-white/58 via-white/24 to-transparent" />
 
-    return (
-        <div className='relative min-h-screen overflow-hidden bg-black'>
-            <div
-                className='pointer-events-none absolute inset-0 opacity-55'
-                style={{
-                    backgroundImage: "url('/assets/brand/office-meeting.jpg')",
-                    backgroundSize: 'cover',
-                    backgroundPosition: 'center'
-                }}
+      <div className="app-container relative grid min-h-screen items-center gap-10 pb-14 pt-24 lg:grid-cols-[1.1fr_0.9fr] lg:pb-20 lg:pt-28">
+        <div className="max-w-3xl">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-black">Skills-first hiring platform</p>
+          <h1 className="max-w-4xl text-4xl font-extrabold leading-tight text-black sm:text-5xl lg:text-6xl">
+            Match talent and roles with clearer
+          </h1>
+          <FlipFadeText
+            words={['SKILLS', 'SIGNALS', 'SHORTLISTS', 'CAREERS']}
+            interval={2200}
+            className="mt-2 justify-start"
+            textClassName="text-4xl font-extrabold text-black sm:text-5xl lg:text-6xl"
+            staggerDelay={0.08}
+            exitStaggerDelay={0.035}
+          />
+          <p className="mt-5 max-w-2xl text-base font-medium text-black sm:text-lg">
+            IntelliHire helps candidates present skills, resumes, and career-ready
+            strengths while recruiters review structured applications and build
+            faster, more relevant shortlists.
+          </p>
+
+          <form onSubmit={searchJobHandler} className="mt-8 flex max-w-2xl flex-col gap-3 rounded-lg border border-[var(--color-border)] bg-white/72 p-2 sm:flex-row">
+            <Input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search jobs, skills, companies..."
+              aria-label="Search jobs, skills, and companies"
+              className="h-12 border-[var(--color-border)] bg-white text-black placeholder:text-black focus-visible:ring-[var(--color-primary)]"
             />
-            <div className='pointer-events-none absolute inset-0 bg-black/40' />
-            {/* Animated 3D Background Grid */}
-            <div className='absolute inset-0 opacity-20'>
-                <div className='absolute inset-0' style={{
-                    backgroundImage: `linear-gradient(#1e3a8a 1px, transparent 1px), linear-gradient(90deg, #1e3a8a 1px, transparent 1px)`,
-                    backgroundSize: '50px 50px',
-                    transform: 'perspective(500px) rotateX(60deg)',
-                    transformOrigin: 'center top'
-                }}></div>
-            </div>
-
-            {/* 3D Floating Orbs */}
-            <div className='absolute top-20 left-10 w-64 h-64 bg-blue-900 rounded-full mix-blend-screen filter blur-3xl opacity-30 animate-pulse' style={{ animationDuration: '4s' }}></div>
-            <div className='absolute top-40 right-20 w-80 h-80 bg-blue-800 rounded-full mix-blend-screen filter blur-3xl opacity-20 animate-pulse' style={{ animationDuration: '6s', animationDelay: '1s' }}></div>
-            <div className='absolute bottom-20 left-1/3 w-72 h-72 bg-blue-950 rounded-full mix-blend-screen filter blur-3xl opacity-25 animate-pulse' style={{ animationDuration: '5s', animationDelay: '2s' }}></div>
-            
-            <div className='relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
-                <div className='text-center py-12 sm:py-16 lg:py-24 min-h-screen flex flex-col justify-center'>
-                    {/* 3D Badge */}
-                    <div className='flex justify-center mb-6 sm:mb-8'>
-                        <span className='inline-flex items-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-full bg-gradient-to-br from-blue-900 to-blue-950 text-white font-bold text-xs sm:text-sm border-2 border-blue-700 transform transition-all duration-300 hover:scale-105 hover:shadow-2xl' style={{
-                            boxShadow: '0 10px 40px rgba(30, 58, 138, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1)',
-                            textShadow: '0 2px 10px rgba(0, 0, 0, 0.5)'
-                        }}>
-                            <TrendingUp className='w-3 h-3 sm:w-4 sm:h-4' />
-                            <span className='hidden sm:inline'>Built to help candidates shine and recruiters hire faster</span>
-                            <span className='sm:hidden'>Built for smart hiring</span>
-                        </span>
-                    </div>
-
-                    {/* 3D Main Heading */}
-                    <h1 className='text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-black text-white mb-4 sm:mb-6 leading-tight px-4' style={{
-                        textShadow: '0 5px 15px rgba(0, 0, 0, 0.8), 0 10px 30px rgba(30, 58, 138, 0.5)',
-                        letterSpacing: '-0.02em'
-                    }}>
-                        Your Skills.
-                        <br />
-                        <span className='bg-gradient-to-r from-blue-400 via-blue-500 to-blue-600 bg-clip-text text-transparent' style={{
-                            textShadow: 'none',
-                            filter: 'drop-shadow(0 0 20px rgba(59, 130, 246, 0.5))'
-                        }}>
-                            The Right Opportunity.
-                        </span>
-                    </h1>
-
-                    {/* Subheading */}
-                    <p className='text-sm sm:text-base md:text-lg lg:text-xl text-gray-300 mb-8 sm:mb-12 max-w-3xl mx-auto leading-relaxed px-4' style={{
-                        textShadow: '0 2px 10px rgba(0, 0, 0, 0.8)'
-                    }}>
-                        We are built around you: candidates get clearer visibility and faster callbacks, while recruiters get skill-first, evidence‑based shortlists. We are different because we serve both sides with transparency and real signals, not noise.
-                    </p>
-                    <div className='max-w-2xl mx-auto mb-10 flex flex-col sm:flex-row gap-3'>
-                        <Input
-                          value={query}
-                          onChange={(e) => setQuery(e.target.value)}
-                          onKeyDown={handleKeyPress}
-                          placeholder="Search jobs, skills, companies..."
-                          className="border-white/20 bg-white/10 text-white placeholder:text-slate-300"
-                        />
-                        <Button onClick={searchJobHandler} className="bg-blue-600 hover:bg-blue-700 text-white font-semibold">
-                            <Search className='w-4 h-4 mr-2' />
-                            Search
-                        </Button>
-                    </div>
-
-                    {/* 3D Stats Section */}
-                    <div className='grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 max-w-5xl mx-auto pt-8 sm:pt-12 px-4'>
-                        {[
-                            { icon: Briefcase, number: 'Smart', label: 'Curated Opportunities', color: 'from-blue-900 to-blue-950' },
-                            { icon: Users, number: 'Clear', label: 'Role Fit Signals', color: 'from-blue-800 to-blue-900' },
-                            { icon: TrendingUp, number: 'Faster', label: 'Hiring Decisions', color: 'from-blue-900 to-black' }
-                        ].map((stat, idx) => (
-                            <div 
-                                key={idx}
-                                className='flex flex-col items-center p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-gray-900 to-black border-2 border-gray-800 transform transition-all duration-300 hover:scale-105 hover:border-blue-800'
-                                style={{
-                                    boxShadow: '0 10px 40px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.05)'
-                                }}
-                            >
-                                <div 
-                                    className={`flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br ${stat.color} mb-4 sm:mb-5 border-2 border-blue-700 transform transition-all duration-300 hover:rotate-12`}
-                                    style={{
-                                        boxShadow: '0 8px 25px rgba(30, 58, 138, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1)'
-                                    }}
-                                >
-                                    <stat.icon className='w-7 h-7 sm:w-8 sm:h-8 text-white' style={{ filter: 'drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5))' }} />
-                                </div>
-                                <div 
-                                    className='text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-2'
-                                    style={{
-                                        textShadow: '0 4px 15px rgba(59, 130, 246, 0.5), 0 2px 5px rgba(0, 0, 0, 0.8)'
-                                    }}
-                                >
-                                    {stat.number}
-                                </div>
-                                <div className='text-gray-400 font-semibold text-sm sm:text-base'>{stat.label}</div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </div>
+            <Button type="submit" className="h-12 bg-[var(--color-primary)] px-6 font-semibold text-white hover:bg-[#4f41bd]">
+              <Search className="mr-2 h-4 w-4" />
+              Search
+            </Button>
+          </form>
         </div>
-    )
+
+        <div className="hidden rounded-lg border border-[var(--color-border)] bg-white/54 p-5 lg:block">
+          <div className="rounded-lg bg-white/62 p-5">
+            <div className="flex items-center justify-between border-b border-[var(--color-border)] pb-4">
+              <div>
+                <p className="text-sm text-black">Platform focus</p>
+                <h2 className="text-xl font-semibold text-black">From profile to shortlist</h2>
+              </div>
+              <span className="rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-800">
+                Live
+              </span>
+            </div>
+
+            <div className="mt-5 space-y-3">
+              {highlights.map((item) => {
+                const Icon = item.icon
+                return (
+                  <button
+                    key={item.label}
+                    type="button"
+                    onClick={() => highlightClickHandler(item)}
+                    className="group flex w-full items-center gap-3 rounded-lg border border-[var(--color-border)] bg-white/76 p-4 text-left transition hover:border-black hover:bg-white"
+                    aria-label={`Search jobs for ${item.label}`}
+                  >
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--color-primary)] text-white">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-semibold text-black">{item.label}</p>
+                      <p className="text-xs font-medium text-black">{item.value}</p>
+                    </div>
+                    <ArrowRight className="h-4 w-4 text-black transition group-hover:translate-x-1" />
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
 }
 
 export default HeroSection

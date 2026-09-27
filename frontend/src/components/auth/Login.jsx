@@ -121,9 +121,9 @@ const Login = () => {
           >
             {/* Left side - DARK BG → PURE WHITE TEXT */}
             <div className="space-y-6 lg:space-y-8 hidden lg:block">
-              <div className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] uppercase tracking-[0.22em] text-white shadow-[0_0_0_1px_rgba(15,23,42,0.8)]">
+              <div className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] uppercase tracking-[0.22em] text-white">
                 Welcome back
-                <span className="mx-2 h-1 w-1 rounded-full bg-[#020617] shadow-[0_0_10px_rgba(2,6,23,0.9)]" />
+                <span className="mx-2 h-1 w-1 rounded-full bg-[#020617]" />
                 Live & secure
               </div>
 
@@ -141,7 +141,7 @@ const Login = () => {
 
               <div className="flex flex-wrap items-center gap-4 text-xs text-white">
                 <div className="flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#020617] shadow-[0_0_18px_rgba(2,6,23,1)]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#020617]" />
                   <span>Verified, secure sign-in</span>
                 </div>
                 <div className="h-4 w-px bg-white/30" />
@@ -159,7 +159,6 @@ const Login = () => {
                   p-[1px]
                   bg-gradient-to-br
                   from-[#020617]/60 via-[#1d4ed8]/30 to-white/10
-                  shadow-[0_25px_80px_rgba(15,23,42,0.95)]
                   before:content-['']
                   before:absolute before:inset-[1px]
                   before:rounded-[24px]
@@ -176,12 +175,11 @@ const Login = () => {
                     backdrop-blur-2xl
                     px-5 sm:px-6 md:px-8
                     py-5 sm:py-6 md:py-7
-                    shadow-[0_18px_55px_rgba(15,23,42,0.9)]
                     overflow-hidden
                   "
                 >
                   {/* inner metallic highlight ring */}
-                  <div className="pointer-events-none absolute inset-0 rounded-[24px] border border-white/5 shadow-[inset_0_0_0_0.5px_rgba(2,6,23,0.4)]" />
+                  <div className="pointer-events-none absolute inset-0 rounded-[24px] border border-white/5" />
                   <div className="pointer-events-none absolute -top-20 left-10 h-40 w-40 rounded-full bg-gradient-to-br from-[#020617]/60 via-transparent to-transparent blur-3xl opacity-70" />
                   <div className="pointer-events-none absolute -bottom-24 right-0 h-40 w-40 rounded-full bg-gradient-to-tr from-white/30 via-[#1d4ed8]/30 to-transparent blur-3xl opacity-70" />
 
@@ -200,7 +198,7 @@ const Login = () => {
                     <button
                       type="button"
                       onClick={handleGoogleAuth}
-                      className="w-full h-12 rounded-md border border-[#dadce0] bg-white text-[#3c4043] shadow-[0_1px_2px_rgba(60,64,67,0.15)] hover:shadow-[0_1px_3px_rgba(60,64,67,0.25)] transition flex items-center justify-center gap-3"
+                      className="w-full h-12 rounded-md border border-[#dadce0] bg-white text-black transition flex items-center justify-center gap-3"
                       style={{ fontFamily: 'Roboto, Arial, sans-serif', fontWeight: 500 }}
                       aria-label="Continue with Google"
                     >
@@ -217,7 +215,7 @@ const Login = () => {
                       </svg>
                       <span>Continue with Google</span>
                     </button>
-                    <div className="flex items-center gap-3 text-white/60 text-[11px]">
+                    <div className="flex items-center gap-3 text-white text-[11px]">
                       <div className="h-px flex-1 bg-white/10" />
                       <span>or</span>
                       <div className="h-px flex-1 bg-white/10" />
@@ -246,7 +244,7 @@ const Login = () => {
                               bg-black/40
                               border border-[#020617]/70
                               text-white
-                              placeholder:text-white/60
+                              placeholder:text-white
                               focus-visible:ring-2
                               focus-visible:ring-[#020617]
                               focus-visible:border-[#020617]
@@ -284,7 +282,7 @@ const Login = () => {
                               bg-black/40
                               border border-[#020617]/70
                               text-white
-                              placeholder:text-white/60
+                              placeholder:text-white
                               focus-visible:ring-2
                               focus-visible:ring-[#020617]
                               focus-visible:border-[#020617]
@@ -298,7 +296,7 @@ const Login = () => {
                       </div>
                       <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs text-white mt-1">
                         <span>Use at least 8 characters.</span>
-                        <span className="text-white/80">Forgot password feature coming soon</span>
+                        <span className="text-white">Forgot password feature coming soon</span>
                       </div>
                     </div>
 
@@ -315,7 +313,6 @@ const Login = () => {
                           bg-black/40
                           border border-[#020617]/30
                           px-2.5 py-2
-                          shadow-[inset_0_0_0_1px_rgba(2,6,23,0.35)]
                         "
                       >
                         <label
@@ -325,7 +322,7 @@ const Login = () => {
                             transition-all duration-200
                             ${
                               input.role === 'employee'
-                                ? 'bg-gradient-to-r from-[#020617]/70 via-[#1d4ed8]/20 to-white/5 text-white shadow-[0_6px_18px_rgba(2,6,23,0.8)] border border-white/20'
+                                ? 'bg-gradient-to-r from-[#020617]/70 via-[#1d4ed8]/20 to-white/5 text-white border border-white/20'
                                 : 'text-white hover:bg-white/5 hover:border-white/20'
                             }
                           `}
@@ -348,7 +345,7 @@ const Login = () => {
                             transition-all duration-200
                             ${
                               input.role === 'recruiter'
-                                ? 'bg-gradient-to-r from-[#020617]/70 via-[#1d4ed8]/20 to-white/5 text-white shadow-[0_6px_18px_rgba(2,6,23,0.9)] border border-white/20'
+                                ? 'bg-gradient-to-r from-[#020617]/70 via-[#1d4ed8]/20 to-white/5 text-white border border-white/20'
                                 : 'text-white hover:bg-white/5 hover:border-white/20'
                             }
                           `}
@@ -378,7 +375,6 @@ const Login = () => {
                             bg-gradient-to-r from-[#020617]/70 via-[#1d4ed8]/20 to-white/5
                             text-white
                             border border-white/20
-                            shadow-[0_16px_40px_rgba(2,6,23,0.9),inset_0_1px_0_rgba(255,255,255,0.2)]
                             flex items-center justify-center gap-2
                             text-sm
                             py-2.5
@@ -403,8 +399,6 @@ const Login = () => {
                             bg-[conic-gradient(from_140deg_at_10%_0%,#020617_0,#020617_60%,#1d4ed8_90%,white_100%)]
                             text-white
                             border border-white/20
-                            shadow-[0_18px_45px_rgba(2,6,23,1),0_0_0_1px_rgba(255,255,255,0.1),inset_0_1px_0_rgba(255,255,255,0.15)]
-                            hover:shadow-[0_26px_70px_rgba(2,6,23,1),0_0_0_1px_rgba(255,255,255,0.2),inset_0_2px_0_rgba(255,255,255,0.25)]
                             hover:-translate-y-[1px]
                             transition-all duration-200
                             text-sm
@@ -428,7 +422,7 @@ const Login = () => {
                       <span>New here? </span>
                       <Link
                         to="/signup"
-                        className="text-white hover:text-white/90 hover:underline underline-offset-4 font-medium"
+                        className="text-white hover:text-white hover:underline underline-offset-4 font-medium"
                       >
                         Create an account
                       </Link>

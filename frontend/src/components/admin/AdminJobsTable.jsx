@@ -22,38 +22,38 @@ const AdminJobsTable = () => {
         setFilterJobs(filteredJobs);
     },[allAdminJobs,searchJobByText])
     return (
-        <div className="rounded-2xl border border-white/10 bg-[#050816]/60 p-2 sm:p-3">
+        <div className="workspace-panel overflow-hidden p-2 sm:p-3">
             <Table>
-            <TableCaption>Roles published from your recruiter workspace</TableCaption>
+            <TableCaption className="workspace-muted">Roles published from your recruiter workspace</TableCaption>
                 <TableHeader>
                     <TableRow>
                         <TableHead>
                             <span className="inline-flex items-center gap-2">
-                                <Building2 className="w-4 h-4 text-blue-300" />
+                                <Building2 className="workspace-icon w-4 h-4" />
                                 Company Name
                             </span>
                         </TableHead>
                         <TableHead>
                             <span className="inline-flex items-center gap-2">
-                                <Briefcase className="w-4 h-4 text-blue-300" />
+                                <Briefcase className="workspace-icon w-4 h-4" />
                                 Role
                             </span>
                         </TableHead>
                         <TableHead>
                             <span className="inline-flex items-center gap-2">
-                                <Users className="w-4 h-4 text-blue-300" />
+                                <Users className="workspace-icon w-4 h-4" />
                                 Applicants
                             </span>
                         </TableHead>
                         <TableHead>
                             <span className="inline-flex items-center gap-2">
-                                <Calendar className="w-4 h-4 text-blue-300" />
+                                <Calendar className="workspace-icon w-4 h-4" />
                                 Date
                             </span>
                         </TableHead>
                         <TableHead className="text-right">
                             <span className="inline-flex items-center gap-2 justify-end">
-                                <MoreHorizontal className="w-4 h-4 text-blue-300" />
+                                <MoreHorizontal className="workspace-icon w-4 h-4" />
                                 Action
                             </span>
                         </TableHead>
@@ -62,14 +62,14 @@ const AdminJobsTable = () => {
                 <TableBody>
                     {
                         filterJobs?.map((job) => (
-                            <TableRow key={job?._id || job?.id || `${job?.company?.name}-${job?.title}`} className="hover:bg-transparent">
+                            <TableRow key={job?._id || job?.id || `${job?.company?.name}-${job?.title}`} className="text-black hover:bg-[rgba(91,76,202,0.06)]">
                                 <TableCell>{job?.company?.name}</TableCell>
                                 <TableCell className="font-medium">{job?.title}</TableCell>
                                 <TableCell>{job?.applications?.length || job?.application?.length || 0}</TableCell>
                                 <TableCell>{job?.createdAt?.split("T")[0]}</TableCell>
                                 <TableCell className="text-right cursor-pointer">
                                     <Popover>
-                                        <PopoverTrigger><MoreHorizontal /></PopoverTrigger>
+                                        <PopoverTrigger><MoreHorizontal className="text-black" /></PopoverTrigger>
                                         <PopoverContent className="w-32">
                                             <div onClick={()=> navigate(`/admin/jobs/${job?._id}/edit`)} className='flex items-center gap-2 w-fit cursor-pointer'>
                                                 <Edit2 className='w-4' />

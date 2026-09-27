@@ -22,32 +22,32 @@ const CompaniesTable = () => {
         setFilterCompany(filteredCompany);
     },[companies,searchCompanyByText])
     return (
-        <div className="rounded-2xl border border-white/10 bg-[#050816]/60 p-2 sm:p-3">
+        <div className="workspace-panel overflow-hidden p-2 sm:p-3">
             <Table>
-            <TableCaption>Your hiring brands and their public identity</TableCaption>
+            <TableCaption className="workspace-muted">Your hiring brands and their public identity</TableCaption>
                 <TableHeader>
                     <TableRow>
                         <TableHead>
                             <span className="inline-flex items-center gap-2">
-                                <Image className="w-4 h-4 text-blue-300" />
+                                <Image className="workspace-icon w-4 h-4" />
                                 Logo
                             </span>
                         </TableHead>
                         <TableHead>
                             <span className="inline-flex items-center gap-2">
-                                <Building2 className="w-4 h-4 text-blue-300" />
+                                <Building2 className="workspace-icon w-4 h-4" />
                                 Name
                             </span>
                         </TableHead>
                         <TableHead>
                             <span className="inline-flex items-center gap-2">
-                                <Calendar className="w-4 h-4 text-blue-300" />
+                                <Calendar className="workspace-icon w-4 h-4" />
                                 Date
                             </span>
                         </TableHead>
                         <TableHead className="text-right">
                             <span className="inline-flex items-center gap-2 justify-end">
-                                <MoreHorizontal className="w-4 h-4 text-blue-300" />
+                                <MoreHorizontal className="workspace-icon w-4 h-4" />
                                 Action
                             </span>
                         </TableHead>
@@ -58,7 +58,7 @@ const CompaniesTable = () => {
                         filterCompany?.map((company) => {
                             const companyInitial = getInitial(company?.name)
                             return (
-                                <TableRow key={company?._id || company?.id || company?.name} className="hover:bg-transparent">
+                                <TableRow key={company?._id || company?.id || company?.name} className="text-black hover:bg-[rgba(91,76,202,0.06)]">
                                     <TableCell>
                                         <Avatar>
                                             <AvatarImage src={company.logo} alt={company?.name || "company logo"}/>
@@ -69,7 +69,7 @@ const CompaniesTable = () => {
                                     <TableCell>{company?.createdAt?.split("T")[0]}</TableCell>
                                     <TableCell className="text-right cursor-pointer">
                                         <Popover>
-                                            <PopoverTrigger><MoreHorizontal className="text-slate-200" /></PopoverTrigger>
+                                            <PopoverTrigger><MoreHorizontal className="text-black" /></PopoverTrigger>
                                             <PopoverContent className="w-32">
                                                 <div onClick={()=> navigate(`/admin/companies/${company._id}`)} className='flex items-center gap-2 w-fit cursor-pointer'>
                                                     <Edit2 className='w-4' />

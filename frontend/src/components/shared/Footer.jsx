@@ -10,60 +10,57 @@ const Footer = () => {
   const [openTerms, setOpenTerms] = useState(false)
 
   return (
-    <footer className="bg-black border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
-        <div className="grid md:grid-cols-3 gap-8">
+    <footer className="border-t border-[rgba(91,76,202,0.22)] bg-[var(--color-text)] text-white">
+      <div className="app-container py-12">
+        <div className="grid gap-8 md:grid-cols-[1.4fr_0.8fr_0.8fr]">
           <div>
-            <div className="flex items-center gap-2">
-              <div className="w-9 h-9 rounded-full bg-blue-700/20 border border-blue-500/30 flex items-center justify-center overflow-hidden">
-                <img
-                  src="/IntelliHire-logo.jpeg"
-                  alt="IntelliHire logo"
-                  className="w-full h-full object-cover"
-                />
+            <div className="flex items-center gap-3">
+              <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg border border-white/20 bg-white">
+                <img src="/IntelliHire-logo.jpeg" alt="IntelliHire logo" className="h-full w-full object-cover" />
               </div>
-              <h3 className="text-xl font-bold text-white">IntelliHire</h3>
+              <h3 className="text-lg font-bold text-white">IntelliHire</h3>
             </div>
-            <p className="text-slate-300 mt-3 text-sm leading-6">
-              We put candidates first with skill‑based visibility, and give recruiters clearer, faster shortlists. We are different because we serve with transparency, precision, and respect for every application.
+            <p className="mt-3 max-w-md text-sm leading-6 text-white">
+              Skills-first job matching for candidates building credible profiles
+              and recruiters managing clearer shortlists.
             </p>
           </div>
 
           <div>
-            <h4 className="text-white font-semibold mb-3">Quick Links</h4>
+            <h4 className="mb-3 text-sm font-semibold text-white">Quick links</h4>
             <div className="flex flex-col gap-2 text-sm">
-              <Link to="/" className="text-slate-300 hover:text-white">Home</Link>
-              <Link to="/jobs" className="text-slate-300 hover:text-white">Jobs</Link>
-              <Link to="/browse" className="text-slate-300 hover:text-white">Browse</Link>
-              <Link to="/aboutus" className="text-slate-300 hover:text-white">About Us</Link>
-              <Link to="/contact" className="text-slate-300 hover:text-white">Contact</Link>
+              <Link to="/" className="text-white transition hover:translate-x-0.5 hover:text-white">Home</Link>
+              <Link to="/jobs" className="text-white transition hover:translate-x-0.5 hover:text-white">Jobs</Link>
+              <Link to="/browse" className="text-white transition hover:translate-x-0.5 hover:text-white">Browse</Link>
+              <Link to="/aboutus" className="text-white transition hover:translate-x-0.5 hover:text-white">About</Link>
+              <Link to="/contact" className="text-white transition hover:translate-x-0.5 hover:text-white">Contact</Link>
             </div>
           </div>
 
           <div>
-            <h4 className="text-white font-semibold mb-3">Legal & Social</h4>
+            <h4 className="mb-3 text-sm font-semibold text-white">Legal & social</h4>
             <div className="flex flex-col gap-2 text-sm">
-              <button onClick={() => setOpenPrivacy(true)} className="text-left text-slate-300 hover:text-white">Privacy Policy</button>
-              <button onClick={() => setOpenTerms(true)} className="text-left text-slate-300 hover:text-white">Terms of Service</button>
+              <button onClick={() => setOpenPrivacy(true)} className="text-left text-white transition hover:translate-x-0.5 hover:text-white">Privacy Policy</button>
+              <button onClick={() => setOpenTerms(true)} className="text-left text-white transition hover:translate-x-0.5 hover:text-white">Terms of Service</button>
             </div>
-            <div className="flex items-center gap-3 mt-4">
-              <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="w-9 h-9 rounded-lg border border-white/20 text-slate-300 hover:text-white flex items-center justify-center">
-                <Linkedin className="w-4 h-4" />
+            <div className="mt-4 flex items-center gap-3">
+              <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/20 bg-white/5 text-white transition hover:bg-white/12 hover:text-white">
+                <Linkedin className="h-4 w-4" />
               </a>
-              <a href="https://github.com" target="_blank" rel="noreferrer" className="w-9 h-9 rounded-lg border border-white/20 text-slate-300 hover:text-white flex items-center justify-center">
-                <Github className="w-4 h-4" />
+              <a href="https://github.com" target="_blank" rel="noreferrer" className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/20 bg-white/5 text-white transition hover:bg-white/12 hover:text-white">
+                <Github className="h-4 w-4" />
               </a>
             </div>
           </div>
         </div>
 
-        <div className="border-t border-white/10 mt-8 pt-5 text-xs text-slate-400">
-          (c) {new Date().getFullYear()} IntelliHire - Built for candidate-first hiring
+        <div className="mt-8 border-t border-white/15 pt-5 text-xs font-medium text-white">
+          © {new Date().getFullYear()} IntelliHire. Built for candidate-first hiring.
         </div>
       </div>
 
       <Dialog open={openPrivacy} onOpenChange={setOpenPrivacy}>
-        <DialogContent className="w-[95vw] max-w-5xl max-h-[90vh] overflow-y-auto border-white/10 bg-[#060913] text-white">
+        <DialogContent className="max-h-[90vh] w-[95vw] max-w-5xl overflow-y-auto border-white/10 bg-slate-950 text-white">
           <DialogHeader>
             <DialogTitle>Privacy Policy</DialogTitle>
           </DialogHeader>
@@ -72,7 +69,7 @@ const Footer = () => {
       </Dialog>
 
       <Dialog open={openTerms} onOpenChange={setOpenTerms}>
-        <DialogContent className="w-[95vw] max-w-5xl max-h-[90vh] overflow-y-auto border-white/10 bg-[#060913] text-white">
+        <DialogContent className="max-h-[90vh] w-[95vw] max-w-5xl overflow-y-auto border-white/10 bg-slate-950 text-white">
           <DialogHeader>
             <DialogTitle>Terms of Service</DialogTitle>
           </DialogHeader>
@@ -84,4 +81,3 @@ const Footer = () => {
 }
 
 export default Footer
-

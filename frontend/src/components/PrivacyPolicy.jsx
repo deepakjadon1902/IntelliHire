@@ -3,20 +3,20 @@ import { ShieldCheck } from 'lucide-react'
 
 const PrivacyPolicy = ({ compact = false }) => {
   const wrapperClass = compact
-    ? 'text-slate-100'
-    : 'min-h-screen bg-[#05070f] text-slate-100 py-12'
+    ? 'text-white'
+    : 'min-h-screen bg-[#05070f] text-white py-12'
 
   return (
     <div className={wrapperClass}>
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
-        <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-[#0f172a] to-[#111827] p-6 sm:p-10 shadow-[0_20px_70px_rgba(0,0,0,0.45)]">
+        <div className="rounded-lg border border-white/10 bg-gradient-to-br from-[#0f172a] to-[#111827] p-6 sm:p-10">
           <div className="flex items-center gap-3 mb-6">
             <ShieldCheck className="w-7 h-7 text-blue-300" />
             <h1 className="text-3xl sm:text-4xl font-bold">Privacy Policy</h1>
           </div>
-          <p className="text-sm text-slate-300 mb-8">Effective date: February 27, 2026</p>
+          <p className="text-sm text-white mb-8">Effective date: February 27, 2026</p>
 
-          <div className="space-y-7 text-sm sm:text-base leading-7 text-slate-200">
+          <div className="space-y-7 text-sm sm:text-base leading-7 text-white">
             <section>
               <h2 className="text-xl font-semibold text-white mb-2">1. What We Collect</h2>
               <p>We collect account details (name, email, phone), resume files, application data, and basic usage diagnostics so the platform works reliably and securely.</p>

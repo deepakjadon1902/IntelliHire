@@ -70,25 +70,15 @@ const Profile = () => {
   }, [user?.profile?.savedJobs?.length])
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#020617] text-white">
-      <div className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(circle_at_top,_rgba(29,78,216,0.35),_rgba(2,6,23,0.8)_55%,_rgba(2,6,23,1)_100%)]" />
-      <div
-        className="pointer-events-none absolute inset-0 -z-10 opacity-25"
-        style={{
-          backgroundImage:
-            'linear-gradient(rgba(148,163,184,0.18) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.12) 1px, transparent 1px)',
-          backgroundSize: '60px 60px',
-        }}
-      />
-
+    <div className="workspace-page relative overflow-hidden">
       <Navbar />
 
       <main className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-16 space-y-10">
         <section className="grid lg:grid-cols-[1.25fr_0.75fr] gap-8 items-start">
-          <div className="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-6 sm:p-8 shadow-[0_24px_60px_rgba(2,6,23,0.55)]">
+          <div className="workspace-panel p-6 sm:p-8">
             <div className="flex flex-col sm:flex-row gap-6 sm:items-center">
               <div className="relative">
-                <Avatar className="h-24 w-24 sm:h-28 sm:w-28 border-2 border-white/20 shadow-[0_12px_30px_rgba(2,6,23,0.6)]">
+                <Avatar className="h-24 w-24 sm:h-28 sm:w-28 border-2 border-white">
                   <AvatarImage
                     src={
                       user?.profile?.profilePhoto ||
@@ -97,37 +87,37 @@ const Profile = () => {
                     alt="profile"
                   />
                 </Avatar>
-                <div className="absolute -bottom-2 -right-2 h-9 w-9 rounded-full bg-[#1d4ed8] border-2 border-white/30 flex items-center justify-center shadow-lg">
+                <div className="absolute -bottom-2 -right-2 h-9 w-9 rounded-full bg-[var(--color-primary)] border-2 border-white flex items-center justify-center">
                   <User className="w-4 h-4 text-white" />
                 </div>
               </div>
 
               <div className="min-w-0">
-                <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-white/70 border border-white/15 bg-white/5 rounded-full px-3 py-1">
+                <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-black border border-[rgba(91,76,202,0.2)] bg-[rgba(91,76,202,0.1)] rounded-full px-3 py-1">
                   Candidate Profile
                 </div>
-                <h1 className="mt-4 text-2xl sm:text-3xl font-semibold text-white">
+                <h1 className="mt-4 text-2xl sm:text-3xl font-semibold text-black">
                   {user?.fullname || 'Candidate Name'}
                 </h1>
-                <p className="text-sm sm:text-base text-white/70 mt-2">
+                <p className="text-sm sm:text-base workspace-copy mt-2">
                   {user?.profile?.headline ||
                     'Modern, skill-first profile built for high-signal hiring.'}
                 </p>
               </div>
             </div>
 
-            <p className="mt-6 text-sm sm:text-base text-white/80 leading-relaxed">
+            <p className="mt-6 text-sm sm:text-base workspace-copy leading-relaxed">
               {user?.profile?.bio ||
                 'Passionate developer seeking growth-focused opportunities across modern web and product engineering teams.'}
             </p>
 
             <div className="mt-6 flex flex-col sm:flex-row gap-3 sm:items-center sm:flex-wrap">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-white/80">
-                <Mail className="w-4 h-4 text-blue-300" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-white/70 px-4 py-2 text-sm workspace-copy">
+                <Mail className="w-4 h-4 workspace-icon" />
                 <span className="truncate max-w-[220px]">{user?.email}</span>
               </div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-white/80">
-                <Contact className="w-4 h-4 text-emerald-300" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-white/70 px-4 py-2 text-sm workspace-copy">
+                <Contact className="w-4 h-4 workspace-icon" />
                 <span>{user?.phoneNumber || '+1 (555) 000-0000'}</span>
               </div>
             </div>
@@ -135,7 +125,7 @@ const Profile = () => {
             <div className="mt-8 flex flex-wrap gap-3">
               <Button
                 onClick={() => setOpen(true)}
-                className="h-11 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-[0_10px_30px_rgba(37,99,235,0.35)]"
+                className="h-11 px-6 rounded-xl workspace-primary font-semibold"
               >
                 <Pen className="w-4 h-4 mr-2" />
                 Update Profile
@@ -144,56 +134,56 @@ const Profile = () => {
           </div>
 
           <div className="grid sm:grid-cols-2 gap-4">
-            <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl p-5">
-              <div className="flex items-center gap-2 text-sm text-white/70">
-                <Timer className="w-4 h-4 text-cyan-300" />
+            <div className="workspace-panel p-5">
+              <div className="flex items-center gap-2 text-sm workspace-muted">
+                <Timer className="w-4 h-4 workspace-icon" />
                 Experience
               </div>
-              <p className="mt-3 text-base font-semibold text-white">
+              <p className="mt-3 text-base font-semibold text-black">
                 {user?.profile?.experience || 'Not listed'}
               </p>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl p-5">
-              <div className="flex items-center gap-2 text-sm text-white/70">
-                <Sparkles className="w-4 h-4 text-emerald-300" />
+            <div className="workspace-panel p-5">
+              <div className="flex items-center gap-2 text-sm workspace-muted">
+                <Sparkles className="w-4 h-4 workspace-icon" />
                 Strengths
               </div>
-              <p className="mt-3 text-base font-semibold text-white">
+              <p className="mt-3 text-base font-semibold text-black">
                 {user?.profile?.strengths || 'Add key strengths in profile'}
               </p>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl p-5">
-              <div className="flex items-center gap-2 text-sm text-white/70">
+            <div className="workspace-panel p-5">
+              <div className="flex items-center gap-2 text-sm workspace-muted">
                 <TriangleAlert className="w-4 h-4 text-amber-300" />
                 Growth Areas
               </div>
-              <p className="mt-3 text-base font-semibold text-white">
+              <p className="mt-3 text-base font-semibold text-black">
                 {user?.profile?.weakness || 'Share improvement areas'}
               </p>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl p-5">
-              <div className="flex items-center gap-2 text-sm text-white/70">
-                <MessageSquareHeart className="w-4 h-4 text-blue-300" />
+            <div className="workspace-panel p-5">
+              <div className="flex items-center gap-2 text-sm workspace-muted">
+                <MessageSquareHeart className="w-4 h-4 workspace-icon" />
                 Feedback
               </div>
-              <p className="mt-3 text-base font-semibold text-white">
+              <p className="mt-3 text-base font-semibold text-black">
                 {user?.profile?.feedback || 'Add feedback from reviews'}
               </p>
             </div>
           </div>
         </section>
 
-        <section className="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-6 sm:p-8 shadow-[0_24px_60px_rgba(2,6,23,0.45)]">
+        <section className="workspace-panel p-6 sm:p-8">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6">
             <div>
-              <h2 className="text-xl sm:text-2xl font-semibold text-white">
+              <h2 className="text-xl sm:text-2xl font-semibold text-black">
                 Skills & Expertise
               </h2>
-              <p className="text-sm text-white/70">
+              <p className="text-sm workspace-copy">
                 Highlight your strongest tools and the level you operate at.
               </p>
             </div>
-            <div className="inline-flex items-center gap-2 text-xs text-white/70 border border-white/10 bg-white/5 rounded-full px-3 py-1">
+            <div className="inline-flex items-center gap-2 text-xs workspace-muted border border-[var(--color-border)] bg-white/70 rounded-full px-3 py-1">
               <Star className="w-3.5 h-3.5 text-amber-300" />
               Verified skill stack
             </div>
@@ -210,9 +200,9 @@ const Profile = () => {
                 return (
                   <div
                     key={index}
-                    className="rounded-2xl border border-white/10 bg-white/5 px-4 py-4"
+                    className="rounded-lg border border-[var(--color-border)] bg-white/70 px-4 py-4"
                   >
-                    <p className="text-sm font-semibold text-white truncate">
+                    <p className="text-sm font-semibold text-black truncate">
                       {item?.name || item}
                     </p>
                     <div className="mt-3 flex items-center gap-2">
@@ -222,7 +212,7 @@ const Profile = () => {
                         {level}
                       </span>
                       {item?.years ? (
-                        <span className="text-[11px] text-white/60">
+                        <span className="text-[11px] workspace-muted">
                           {item.years} yrs
                         </span>
                       ) : null}
@@ -231,9 +221,9 @@ const Profile = () => {
                 )
               })
             ) : (
-              <div className="col-span-full rounded-2xl border border-white/10 bg-white/5 px-6 py-10 text-center">
-                <Star className="w-10 h-10 text-white/40 mx-auto mb-3" />
-                <p className="text-sm text-white/70">
+              <div className="col-span-full rounded-lg border border-[var(--color-border)] bg-white/70 px-6 py-10 text-center">
+                <Star className="w-10 h-10 text-[var(--color-secondary)] mx-auto mb-3" />
+                <p className="text-sm workspace-copy">
                   Add skills to improve visibility to recruiters.
                 </p>
               </div>
@@ -242,14 +232,14 @@ const Profile = () => {
         </section>
 
         <section className="grid lg:grid-cols-2 gap-8">
-          <div className="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-6 sm:p-8">
+          <div className="workspace-panel p-6 sm:p-8">
             <div className="flex items-center gap-3 mb-6">
               <div className="h-10 w-10 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center">
                 <FileText className="w-5 h-5 text-emerald-300" />
               </div>
               <div>
-                <h3 className="text-lg font-semibold text-white">Resume</h3>
-                <p className="text-xs text-white/60">Your latest ATS-ready CV</p>
+                <h3 className="text-lg font-semibold text-black">Resume</h3>
+                <p className="text-xs workspace-muted">Your latest ATS-ready CV</p>
               </div>
             </div>
 
@@ -258,7 +248,7 @@ const Profile = () => {
                 target="_blank"
                 rel="noreferrer"
                 href={resumeUrl}
-                className="block rounded-2xl border border-emerald-400/30 bg-emerald-500/10 px-5 py-4 hover:bg-emerald-500/20 transition"
+                className="block rounded-lg border border-emerald-400/30 bg-emerald-500/10 px-5 py-4 hover:bg-emerald-500/20 transition"
               >
                 <p className="text-sm font-semibold text-white truncate">
                   {user?.profile?.resumeOriginalName || 'Resume.pdf'}
@@ -268,44 +258,44 @@ const Profile = () => {
                 </p>
               </a>
             ) : (
-              <div className="rounded-2xl border border-white/10 bg-white/5 px-6 py-8 text-center">
-                <FileText className="w-10 h-10 text-white/40 mx-auto mb-3" />
-                <p className="text-sm text-white/70">No resume uploaded yet.</p>
+              <div className="rounded-lg border border-[var(--color-border)] bg-white/70 px-6 py-8 text-center">
+                <FileText className="w-10 h-10 text-[var(--color-secondary)] mx-auto mb-3" />
+                <p className="text-sm workspace-copy">No resume uploaded yet.</p>
               </div>
             )}
           </div>
 
-          <div className="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-6 sm:p-8">
+          <div className="workspace-panel p-6 sm:p-8">
             <div className="flex items-center gap-3 mb-6">
-              <div className="h-10 w-10 rounded-xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center">
-                <Briefcase className="w-5 h-5 text-blue-300" />
+              <div className="h-10 w-10 rounded-xl bg-[rgba(91,76,202,0.12)] border border-[rgba(91,76,202,0.22)] flex items-center justify-center">
+                <Briefcase className="w-5 h-5 workspace-icon" />
               </div>
               <div>
-                <h3 className="text-lg font-semibold text-white">Applied Jobs</h3>
-                <p className="text-xs text-white/60">Track submissions</p>
+                <h3 className="text-lg font-semibold text-black">Applied Jobs</h3>
+                <p className="text-xs workspace-muted">Track submissions</p>
               </div>
             </div>
             <AppliedJobTable />
           </div>
         </section>
 
-        <section className="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-6 sm:p-8">
+        <section className="workspace-panel p-6 sm:p-8">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6">
             <div>
-              <h2 className="text-xl sm:text-2xl font-semibold text-white">
+              <h2 className="text-xl sm:text-2xl font-semibold text-black">
                 Saved Jobs
               </h2>
-              <p className="text-sm text-white/70">
+              <p className="text-sm workspace-copy">
                 Roles you bookmarked to revisit later.
               </p>
             </div>
           </div>
 
           {savedLoading ? (
-            <p className="text-sm text-white/70">Loading saved jobs...</p>
+            <p className="text-sm workspace-copy">Loading saved jobs...</p>
           ) : savedJobs.length === 0 ? (
-            <div className="rounded-2xl border border-white/10 bg-white/5 px-6 py-10 text-center">
-              <p className="text-sm text-white/70">
+            <div className="rounded-lg border border-[var(--color-border)] bg-white/70 px-6 py-10 text-center">
+              <p className="text-sm workspace-copy">
                 No saved jobs yet. Tap “Save For Later” on any job.
               </p>
             </div>

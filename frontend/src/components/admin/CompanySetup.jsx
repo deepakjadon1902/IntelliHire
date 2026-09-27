@@ -81,12 +81,12 @@ const CompanySetup = () => {
     },[singleCompany]);
 
     return (
-        <div className="min-h-screen bg-[#0a0a0a] text-white">
+        <div className="workspace-page">
             <Navbar />
             <div className='max-w-3xl mx-auto px-4 sm:px-6 py-10'>
-                <form onSubmit={submitHandler} className="rounded-3xl border border-white/10 bg-gradient-to-br from-[#111827] via-[#0f172a] to-[#0b1324] p-6 sm:p-8 shadow-[0_30px_80px_rgba(0,0,0,0.45)]">
+                <form onSubmit={submitHandler} className="workspace-panel p-6 sm:p-8">
                     <div className='flex items-center justify-between gap-4 mb-8'>
-                        <Button type="button" onClick={() => navigate("/admin/companies")} variant="outline" className="flex items-center gap-2 border-white/20 bg-white/5 text-white hover:bg-white/10">
+                        <Button type="button" onClick={() => navigate("/admin/companies")} variant="outline" className="flex items-center gap-2 workspace-secondary">
                             <ArrowLeft className="w-4 h-4" />
                             <span>Back</span>
                         </Button>
@@ -94,84 +94,84 @@ const CompanySetup = () => {
                     </div>
                     <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
                         <div>
-                            <Label className="text-slate-200 flex items-center gap-2">
-                                <Building2 className="w-4 h-4 text-blue-300" />
+                            <Label className="workspace-copy flex items-center gap-2">
+                                <Building2 className="w-4 h-4 workspace-icon" />
                                 Company Name
                             </Label>
                             <div className="relative">
-                                <Building2 className="w-4 h-4 text-blue-300/80 absolute left-3 top-1/2 -translate-y-1/2" />
+                                <Building2 className="w-4 h-4 workspace-icon absolute left-3 top-1/2 -translate-y-1/2" />
                                 <Input
                                     type="text"
                                     name="name"
                                     value={input.name}
                                     onChange={changeEventHandler}
-                                    className="border-white/20 bg-white/5 text-white pl-10"
+                                    className="workspace-input pl-10"
                                 />
                             </div>
                         </div>
                         <div>
-                            <Label className="text-slate-200 flex items-center gap-2">
-                                <FileText className="w-4 h-4 text-blue-300" />
+                            <Label className="workspace-copy flex items-center gap-2">
+                                <FileText className="w-4 h-4 workspace-icon" />
                                 Description
                             </Label>
                             <div className="relative">
-                                <FileText className="w-4 h-4 text-blue-300/80 absolute left-3 top-1/2 -translate-y-1/2" />
+                                <FileText className="w-4 h-4 workspace-icon absolute left-3 top-1/2 -translate-y-1/2" />
                                 <Input
                                     type="text"
                                     name="description"
                                     value={input.description}
                                     onChange={changeEventHandler}
-                                    className="border-white/20 bg-white/5 text-white pl-10"
+                                    className="workspace-input pl-10"
                                 />
                             </div>
                         </div>
                         <div>
-                            <Label className="text-slate-200 flex items-center gap-2">
-                                <Link2 className="w-4 h-4 text-blue-300" />
+                            <Label className="workspace-copy flex items-center gap-2">
+                                <Link2 className="w-4 h-4 workspace-icon" />
                                 Website
                             </Label>
                             <div className="relative">
-                                <Link2 className="w-4 h-4 text-blue-300/80 absolute left-3 top-1/2 -translate-y-1/2" />
+                                <Link2 className="w-4 h-4 workspace-icon absolute left-3 top-1/2 -translate-y-1/2" />
                                 <Input
                                     type="text"
                                     name="website"
                                     value={input.website}
                                     onChange={changeEventHandler}
-                                    className="border-white/20 bg-white/5 text-white pl-10"
+                                    className="workspace-input pl-10"
                                 />
                             </div>
                         </div>
                         <div>
-                            <Label className="text-slate-200 flex items-center gap-2">
-                                <MapPin className="w-4 h-4 text-blue-300" />
+                            <Label className="workspace-copy flex items-center gap-2">
+                                <MapPin className="w-4 h-4 workspace-icon" />
                                 Location
                             </Label>
                             <div className="relative">
-                                <MapPin className="w-4 h-4 text-blue-300/80 absolute left-3 top-1/2 -translate-y-1/2" />
+                                <MapPin className="w-4 h-4 workspace-icon absolute left-3 top-1/2 -translate-y-1/2" />
                                 <Input
                                     type="text"
                                     name="location"
                                     value={input.location}
                                     onChange={changeEventHandler}
-                                    className="border-white/20 bg-white/5 text-white pl-10"
+                                    className="workspace-input pl-10"
                                 />
                             </div>
                         </div>
                         <div className="sm:col-span-2">
-                            <Label className="text-slate-200 flex items-center gap-2">
-                                <Image className="w-4 h-4 text-blue-300" />
+                            <Label className="workspace-copy flex items-center gap-2">
+                                <Image className="w-4 h-4 workspace-icon" />
                                 Logo
                             </Label>
                             <Input
                                 type="file"
                                 accept="image/*"
                                 onChange={changeFileHandler}
-                                className="border-white/20 bg-white/5 text-white file:text-slate-200"
+                                className="workspace-input file:text-black"
                             />
                         </div>
                     </div>
                     {
-                        loading ? <Button className="w-full mt-6 bg-[#1d4ed8] hover:bg-[#1e40af] text-white"> <Loader2 className='mr-2 h-4 w-4 animate-spin' /> Please wait </Button> : <Button type="submit" className="w-full mt-6 bg-[#1d4ed8] hover:bg-[#1e40af] text-white">Save Profile</Button>
+                        loading ? <Button className="w-full mt-6 workspace-primary"> <Loader2 className='mr-2 h-4 w-4 animate-spin' /> Please wait </Button> : <Button type="submit" className="w-full mt-6 workspace-primary">Save Profile</Button>
                     }
                 </form>
             </div>

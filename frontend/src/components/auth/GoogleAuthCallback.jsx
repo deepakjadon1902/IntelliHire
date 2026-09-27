@@ -42,7 +42,7 @@ const GoogleAuthCallback = () => {
   }, [dispatch, navigate, searchParams])
 
   return (
-    <div className="min-h-screen bg-[#020617] flex items-center justify-center text-white text-sm">
+    <div className="workspace-page flex min-h-screen items-center justify-center text-sm font-medium text-black">
       Finishing Google sign-in...
     </div>
   )

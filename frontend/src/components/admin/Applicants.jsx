@@ -43,32 +43,23 @@ const Applicants = () => {
     }, [params.id, fetchAllApplicants]);
 
     return (
-        <div className="min-h-screen bg-[#0a0a0a] text-white relative overflow-hidden">
-            <div
-                className="pointer-events-none absolute inset-0 opacity-20"
-                style={{
-                    backgroundImage: "url('/assets/brand/analytics.jpg')",
-                    backgroundSize: 'cover',
-                    backgroundPosition: 'center'
-                }}
-            />
-            <div className="pointer-events-none absolute inset-0 bg-black/60" />
+        <div className="workspace-page relative overflow-hidden">
             <Navbar />
             <div className='relative max-w-7xl mx-auto px-4 sm:px-6 py-8'>
-                <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-[#111827] via-[#0f172a] to-[#0b1324] p-6 sm:p-8 shadow-[0_30px_80px_rgba(0,0,0,0.45)]">
+                <div className="workspace-panel p-6 sm:p-8">
                     <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
                         <div>
                             <h1 className='font-semibold text-2xl'>Shortlist with Confidence</h1>
-                            <p className="text-sm text-slate-300 mt-1">
+                            <p className="text-sm workspace-copy mt-1">
                                 {applicants?.applications?.length || 0} applicants ranked by evidence, skills, and ATS fit
                             </p>
                         </div>
                         <div className="flex gap-2">
-                            <Button type="button" variant="outline" onClick={() => navigate('/admin/jobs')} className="border-white/20 bg-white/5 text-white hover:bg-white/10">
+                            <Button type="button" variant="outline" onClick={() => navigate('/admin/jobs')} className="workspace-secondary">
                                 <ArrowLeft className="w-4 h-4 mr-2" />
                                 Back to Jobs
                             </Button>
-                            <Button type="button" onClick={() => fetchAllApplicants()} className="bg-[#1d4ed8] hover:bg-[#1e40af] text-white">
+                            <Button type="button" onClick={() => fetchAllApplicants()} className="workspace-primary">
                                 <RefreshCw className={`w-4 h-4 mr-2 ${loading ? "animate-spin" : ""}`} />
                                 Refresh
                             </Button>

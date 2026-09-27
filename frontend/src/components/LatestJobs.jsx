@@ -1,113 +1,77 @@
 import React from 'react'
-import LatestJobCards from './LatestJobCards';
-import { useSelector } from 'react-redux';
-import { Briefcase, TrendingUp } from 'lucide-react';
+import LatestJobCards from './LatestJobCards'
+import { useSelector } from 'react-redux'
+import { Briefcase, ArrowRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import FlipFadeText from './ui/flip-fade-text'
+
+const guidance = [
+  'Clear titles and concise role summaries help candidates decide faster.',
+  'Skills, location, salary, and job type are visible before opening details.',
+  'Applications stay tied to a candidate profile, resume, and recruiter workflow.',
+]
 
 const LatestJobs = () => {
-    const {allJobs} = useSelector(store=>store.job);
-   
-    return (
-        <div className='relative bg-black py-12 sm:py-16 lg:py-20 overflow-hidden'>
-            {/* 3D Background Effects */}
-            <div className='absolute inset-0 opacity-10'>
-                <div className='absolute inset-0' style={{
-                    backgroundImage: `linear-gradient(#1e3a8a 1px, transparent 1px), linear-gradient(90deg, #1e3a8a 1px, transparent 1px)`,
-                    backgroundSize: '40px 40px'
-                }}></div>
+  const { allJobs } = useSelector(store => store.job)
+
+  return (
+    <section className="balanced-section bg-[var(--color-background)]">
+      <div className="app-container">
+        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-2xl">
+            <p className="section-kicker">Latest openings</p>
+            <div className="mt-2">
+              <h2 className="text-3xl font-bold text-black sm:text-4xl">Fresh roles from active teams</h2>
+              <FlipFadeText
+                words={['CLEAR DETAILS', 'REAL FIT', 'FAST APPLY']}
+                interval={2400}
+                className="mt-1 justify-start"
+                textClassName="text-2xl font-bold text-black sm:text-3xl"
+                letterDuration={0.42}
+                staggerDelay={0.045}
+                exitStaggerDelay={0.025}
+              />
             </div>
+            <p className="mt-3 text-sm text-black sm:text-base">
+              Review opportunities with the core details candidates need before applying.
+            </p>
+          </div>
 
-            <div className='absolute top-20 left-10 w-96 h-96 bg-blue-900 rounded-full mix-blend-screen filter blur-3xl opacity-20 animate-pulse' style={{ animationDuration: '6s' }}></div>
-            <div className='absolute bottom-20 right-10 w-96 h-96 bg-blue-950 rounded-full mix-blend-screen filter blur-3xl opacity-15 animate-pulse' style={{ animationDuration: '8s', animationDelay: '2s' }}></div>
-
-            <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10'>
-                {/* Section Header */}
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8 sm:mb-12">
-                    <div>
-                        <h1 className='text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-2'
-                            style={{
-                                textShadow: '0 5px 15px rgba(0, 0, 0, 0.8), 0 10px 30px rgba(30, 58, 138, 0.5)'
-                            }}
-                        >
-                            <span className='bg-gradient-to-r from-blue-400 to-blue-600 bg-clip-text text-transparent'
-                                style={{
-                                    textShadow: 'none',
-                                    filter: 'drop-shadow(0 0 20px rgba(59, 130, 246, 0.5))'
-                                }}
-                            >
-                                Latest & Top
-                            </span>
-                            <br className="sm:hidden" />
-                            <span className="sm:ml-3">Job Openings</span>
-                        </h1>
-                        <p className="text-gray-400 text-sm sm:text-base mt-2"
-                            style={{
-                                textShadow: '0 2px 10px rgba(0, 0, 0, 0.8)'
-                            }}
-                        >
-                            Discover the newest opportunities from top companies
-                        </p>
-                    </div>
-
-                    {/* View All Button - Desktop */}
-                    {allJobs.length > 0 && (
-                        <button className="hidden sm:flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-br from-blue-900 to-blue-950 text-white font-bold border-2 border-blue-700 transform transition-all duration-300 hover:scale-105"
-                            style={{
-                                boxShadow: '0 8px 20px rgba(30, 58, 138, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1)',
-                                textShadow: '0 2px 8px rgba(0, 0, 0, 0.5)'
-                            }}
-                        >
-                            <TrendingUp className="w-5 h-5" />
-                            View All Jobs
-                        </button>
-                    )}
-                </div>
-
-                {/* Jobs Grid */}
-                {allJobs.length <= 0 ? (
-                    <div className="flex flex-col items-center justify-center py-16 sm:py-20">
-                        <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-gradient-to-br from-gray-900 to-black border-2 border-gray-800 flex items-center justify-center mb-6"
-                            style={{
-                                boxShadow: '0 10px 40px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.05)'
-                            }}
-                        >
-                            <Briefcase className="w-10 h-10 sm:w-12 sm:h-12 text-gray-600" />
-                        </div>
-                        <h3 className="text-white text-xl sm:text-2xl font-bold mb-2"
-                            style={{
-                                textShadow: '0 2px 10px rgba(0, 0, 0, 0.8)'
-                            }}
-                        >
-                            No Job Available
-                        </h3>
-                        <p className="text-gray-400 text-sm sm:text-base">
-                            Check back soon for new opportunities
-                        </p>
-                    </div>
-                ) : (
-                    <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8'>
-                        {allJobs?.slice(0, 6).map((job) => (
-                            <LatestJobCards key={job._id} job={job} />
-                        ))}
-                    </div>
-                )}
-
-                {/* View All Button - Mobile */}
-                {allJobs.length > 0 && (
-                    <div className="flex sm:hidden justify-center mt-8">
-                        <button className="flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-br from-blue-900 to-blue-950 text-white font-bold border-2 border-blue-700 transform transition-all duration-300 active:scale-95"
-                            style={{
-                                boxShadow: '0 8px 20px rgba(30, 58, 138, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1)',
-                                textShadow: '0 2px 8px rgba(0, 0, 0, 0.5)'
-                            }}
-                        >
-                            <TrendingUp className="w-5 h-5" />
-                            View All Jobs
-                        </button>
-                    </div>
-                )}
-            </div>
+          {allJobs.length > 0 && (
+            <Link
+              to="/jobs"
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[var(--color-border)] bg-white/80 px-4 text-sm font-semibold text-black transition hover:border-[rgba(91,76,202,0.42)] hover:bg-white"
+            >
+              View all jobs
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          )}
         </div>
-    )
+
+        {allJobs.length <= 0 ? (
+          <div className="surface flex flex-col items-center justify-center px-6 py-14 text-center">
+            <Briefcase className="mb-4 h-10 w-10 text-[var(--color-secondary)]" />
+            <h3 className="text-lg font-semibold text-black">No jobs available</h3>
+            <p className="mt-1 text-sm text-black">Check back soon for new opportunities.</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {allJobs.slice(0, 6).map((job) => (
+              <LatestJobCards key={job._id} job={job} />
+            ))}
+          </div>
+        )}
+
+        <div className="mt-10 grid gap-3 border-t border-[var(--color-border)] pt-8 md:grid-cols-3">
+          {guidance.map((item) => (
+            <div key={item} className="rounded-lg border border-[var(--color-border)] bg-white/70 p-4">
+              <p className="text-sm leading-6 text-black">{item}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
 }
 
 export default LatestJobs

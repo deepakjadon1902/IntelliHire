@@ -2,31 +2,38 @@ import React from 'react'
 import Navbar from './shared/Navbar'
 import Footer from './shared/Footer'
 import { BarChart3, BrainCircuit, Shield, Sparkles } from 'lucide-react'
+import FlipFadeText from './ui/flip-fade-text'
 
 const pillars = [
   {
-    title: 'Candidate-First Clarity',
-    desc: 'We spotlight evidence, projects, and real skills so talent is seen for what they can do, not just keywords.',
+    title: 'Skills before labels',
+    desc: 'Profiles highlight practical abilities, resumes, projects, and career-ready strengths instead of relying only on degrees or past titles.',
     icon: BrainCircuit,
   },
   {
-    title: 'Faster, Fairer Hiring',
-    desc: 'Recruiters get structured, comparable profiles that cut noise and speed up quality decisions.',
+    title: 'Clearer recruiter decisions',
+    desc: 'Recruiters can review structured applications, compare fit signals, and move from job post to shortlist with less manual noise.',
     icon: BarChart3,
   },
   {
-    title: 'Trust by Design',
-    desc: 'Clear privacy, verified workflows, and role-based access keep every profile safe and respected.',
+    title: 'Respectful workflows',
+    desc: 'Candidate data, resumes, and application activity stay connected to the hiring workflow with role-based access and transparent use.',
     icon: Shield,
   },
 ]
 
+const workflow = [
+  'Candidates build a profile with skills, resume, experience, strengths, and saved roles.',
+  'Recruiters publish focused job posts with role, location, salary, type, and requirements.',
+  'IntelliHire keeps applications, resumes, and applicant review in one organized place.',
+]
+
 const AboutUS = () => {
   return (
-    <div className="min-h-screen bg-[#05070f] text-white">
+    <div className="min-h-screen bg-[var(--color-background)] text-black">
       <Navbar />
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-        <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#0f172a] via-[#111827] to-[#0b1220] p-8 sm:p-12 shadow-[0_30px_90px_rgba(0,0,0,0.45)]">
+        <section className="relative overflow-hidden rounded-lg border border-[var(--color-border)] bg-white/80 p-8 sm:p-12">
           <div
             className="pointer-events-none absolute inset-0 opacity-35"
             style={{
@@ -35,19 +42,29 @@ const AboutUS = () => {
               backgroundPosition: 'center'
             }}
           />
-          <div className="pointer-events-none absolute inset-0 bg-black/55" />
+          <div className="pointer-events-none absolute inset-0 bg-[#f5f4fb]/82" />
           <div className="relative">
-          <p className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-blue-300 mb-4">
+          <p className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-black mb-4">
             <Sparkles className="w-4 h-4" />
             About IntelliHire
           </p>
           <h1 className="text-4xl sm:text-5xl font-bold leading-tight">
-            We Serve Candidates
-            <span className="block text-blue-300">and Recruiters Equally Well</span>
+            Hiring works better when skills,
+            <span className="block">context, and clarity meet.</span>
           </h1>
-          <p className="text-slate-300 max-w-3xl mt-6 text-base sm:text-lg leading-8">
-            IntelliHire is built around a simple promise: candidates deserve visibility, and recruiters deserve clarity.
-            We are different because we prioritize real proof of work, contextual skill signals, and transparent matching over vague keywords.
+          <FlipFadeText
+            words={['SKILLS', 'CONTEXT', 'CLARITY']}
+            interval={2300}
+            className="mt-3 justify-start"
+            textClassName="text-3xl font-bold text-black sm:text-5xl"
+            letterDuration={0.48}
+            staggerDelay={0.075}
+            exitStaggerDelay={0.035}
+          />
+          <p className="text-black max-w-3xl mt-6 text-base sm:text-lg leading-8">
+            IntelliHire is a job matching and application management platform for
+            candidates and recruiters. It turns profiles, resumes, job posts, and
+            applications into a clearer hiring flow built around evidence and fit.
           </p>
           </div>
         </section>
@@ -56,15 +73,28 @@ const AboutUS = () => {
           {pillars.map((item) => {
             const Icon = item.icon
             return (
-              <article key={item.title} className="rounded-2xl border border-white/10 bg-[#0b1324]/80 p-6 shadow-[0_18px_50px_rgba(0,0,0,0.35)]">
-                <div className="w-12 h-12 rounded-xl bg-blue-600/20 border border-blue-400/30 flex items-center justify-center mb-4">
-                  <Icon className="w-5 h-5 text-blue-300" />
+              <article key={item.title} className="rounded-lg border border-[var(--color-border)] bg-white/80 p-6">
+                <div className="w-12 h-12 rounded-xl bg-[rgba(91,76,202,0.12)] border border-[rgba(91,76,202,0.22)] flex items-center justify-center mb-4">
+                  <Icon className="w-5 h-5 text-black" />
                 </div>
                 <h2 className="text-xl font-semibold">{item.title}</h2>
-                <p className="text-slate-300 mt-3 leading-7">{item.desc}</p>
+                <p className="text-black mt-3 leading-7">{item.desc}</p>
               </article>
             )
           })}
+        </section>
+
+        <section className="mt-8 rounded-lg border border-[var(--color-border)] bg-white/80 p-6 sm:p-8">
+          <p className="section-kicker">How the platform works</p>
+          <h2 className="mt-2 text-2xl font-semibold text-black">Simple flow, stronger hiring signals</h2>
+          <div className="mt-5 grid gap-3 md:grid-cols-3">
+            {workflow.map((item, index) => (
+              <div key={item} className="rounded-lg border border-[var(--color-border)] bg-[rgba(145,134,225,0.1)] p-4">
+                <span className="text-xs font-semibold text-black">0{index + 1}</span>
+                <p className="mt-2 text-sm leading-6 text-black">{item}</p>
+              </div>
+            ))}
+          </div>
         </section>
       </main>
       <Footer />

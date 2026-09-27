@@ -91,11 +91,11 @@ const UpdateProfileDialog = ({ open, setOpen }) => {
                         <div className='grid gap-4 py-4'>
                             <div className='grid grid-cols-4 items-center gap-4'>
                                 <Label htmlFor="fullname" className="text-right flex items-center justify-end gap-2">
-                                    <User className="w-4 h-4 text-blue-500" />
+                                    <User className="workspace-icon w-4 h-4" />
                                     Name
                                 </Label>
                                 <div className="col-span-3 relative">
-                                    <User className="w-4 h-4 text-blue-500/70 absolute left-3 top-1/2 -translate-y-1/2" />
+                                    <User className="workspace-icon absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2" />
                                     <Input
                                         id="fullname"
                                         name="fullname"
@@ -108,11 +108,11 @@ const UpdateProfileDialog = ({ open, setOpen }) => {
                             </div>
                             <div className='grid grid-cols-4 items-center gap-4'>
                                 <Label htmlFor="email" className="text-right flex items-center justify-end gap-2">
-                                    <Mail className="w-4 h-4 text-blue-500" />
+                                    <Mail className="workspace-icon w-4 h-4" />
                                     Email
                                 </Label>
                                 <div className="col-span-3 relative">
-                                    <Mail className="w-4 h-4 text-blue-500/70 absolute left-3 top-1/2 -translate-y-1/2" />
+                                    <Mail className="workspace-icon absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2" />
                                     <Input
                                         id="email"
                                         name="email"
@@ -125,11 +125,11 @@ const UpdateProfileDialog = ({ open, setOpen }) => {
                             </div>
                             <div className='grid grid-cols-4 items-center gap-4'>
                                 <Label htmlFor="phoneNumber" className="text-right flex items-center justify-end gap-2">
-                                    <Phone className="w-4 h-4 text-blue-500" />
+                                    <Phone className="workspace-icon w-4 h-4" />
                                     Number
                                 </Label>
                                 <div className="col-span-3 relative">
-                                    <Phone className="w-4 h-4 text-blue-500/70 absolute left-3 top-1/2 -translate-y-1/2" />
+                                    <Phone className="workspace-icon absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2" />
                                     <Input
                                         id="phoneNumber"
                                         name="phoneNumber"
@@ -142,11 +142,11 @@ const UpdateProfileDialog = ({ open, setOpen }) => {
                             </div>
                             <div className='grid grid-cols-4 items-center gap-4'>
                                 <Label htmlFor="bio" className="text-right flex items-center justify-end gap-2">
-                                    <Info className="w-4 h-4 text-blue-500" />
+                                    <Info className="workspace-icon w-4 h-4" />
                                     Bio
                                 </Label>
                                 <div className="col-span-3 relative">
-                                    <Info className="w-4 h-4 text-blue-500/70 absolute left-3 top-1/2 -translate-y-1/2" />
+                                    <Info className="workspace-icon absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2" />
                                     <Input
                                         id="bio"
                                         name="bio"
@@ -158,16 +158,16 @@ const UpdateProfileDialog = ({ open, setOpen }) => {
                             </div>
                             <div className='grid grid-cols-4 items-center gap-4'>
                                 <Label className="text-right flex items-center justify-end gap-2">
-                                    <Info className="w-4 h-4 text-blue-500" />
+                                    <Info className="workspace-icon w-4 h-4" />
                                     Auto Extract
                                 </Label>
-                                <p className="col-span-3 text-xs text-gray-500">
+                                <p className="col-span-3 text-xs text-black">
                                     Upload resume to auto-generate skills, experience, strengths, weakness, and feedback.
                                 </p>
                             </div>
                             <div className='grid grid-cols-4 items-center gap-4'>
                                 <Label htmlFor="resume" className="text-right flex items-center justify-end gap-2">
-                                    <FileText className="w-4 h-4 text-blue-500" />
+                                    <FileText className="workspace-icon w-4 h-4" />
                                     Resume
                                 </Label>
                                 <Input
@@ -181,7 +181,7 @@ const UpdateProfileDialog = ({ open, setOpen }) => {
                             </div>
                             <div className='grid grid-cols-4 items-center gap-4'>
                                 <Label htmlFor="profilePhoto" className="text-right flex items-center justify-end gap-2">
-                                    <Image className="w-4 h-4 text-blue-500" />
+                                    <Image className="workspace-icon w-4 h-4" />
                                     Photo
                                 </Label>
                                 <Input

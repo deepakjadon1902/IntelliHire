@@ -10,9 +10,9 @@ import axios from 'axios';
 const shortlistingStatus = ["Accepted", "Rejected"];
 
 const statusClasses = {
-    Pending: "bg-amber-500/15 text-amber-300 border-amber-400/20",
-    Accepted: "bg-emerald-500/15 text-emerald-300 border-emerald-400/20",
-    Rejected: "bg-rose-500/15 text-rose-300 border-rose-400/20",
+    Pending: "bg-amber-50 text-amber-700 border-amber-200",
+    Accepted: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    Rejected: "bg-rose-50 text-rose-700 border-rose-200",
 };
 
 const ApplicantsTable = ({ onUpdated }) => {
@@ -35,9 +35,9 @@ const ApplicantsTable = ({ onUpdated }) => {
     }
 
     return (
-        <div className="rounded-2xl border border-white/10 bg-[#050816]/60 p-2 sm:p-3">
+        <div className="workspace-panel overflow-hidden p-2 sm:p-3">
             <Table>
-            <TableCaption>Highest fit signals appear first</TableCaption>
+            <TableCaption className="workspace-muted">Highest fit signals appear first</TableCaption>
                 <TableHeader>
                     <TableRow>
                         <TableHead>
@@ -48,61 +48,61 @@ const ApplicantsTable = ({ onUpdated }) => {
                         </TableHead>
                         <TableHead>
                             <span className="inline-flex items-center gap-2">
-                                <User className="w-4 h-4 text-blue-300" />
+                                <User className="workspace-icon w-4 h-4" />
                                 Candidate
                             </span>
                         </TableHead>
                         <TableHead>
                             <span className="inline-flex items-center gap-2">
-                                <Mail className="w-4 h-4 text-blue-300" />
+                                <Mail className="workspace-icon w-4 h-4" />
                                 Email
                             </span>
                         </TableHead>
                         <TableHead>
                             <span className="inline-flex items-center gap-2">
-                                <Phone className="w-4 h-4 text-blue-300" />
+                                <Phone className="workspace-icon w-4 h-4" />
                                 Contact
                             </span>
                         </TableHead>
                         <TableHead>
                             <span className="inline-flex items-center gap-2">
-                                <BarChart3 className="w-4 h-4 text-blue-300" />
+                                <BarChart3 className="workspace-icon w-4 h-4" />
                                 ATS Score
                             </span>
                         </TableHead>
                         <TableHead>
                             <span className="inline-flex items-center gap-2">
-                                <Info className="w-4 h-4 text-blue-300" />
+                                <Info className="workspace-icon w-4 h-4" />
                                 ATS Notes
                             </span>
                         </TableHead>
                         <TableHead>
                             <span className="inline-flex items-center gap-2">
-                                <FileText className="w-4 h-4 text-blue-300" />
+                                <FileText className="workspace-icon w-4 h-4" />
                                 Resume Insights
                             </span>
                         </TableHead>
                         <TableHead>
                             <span className="inline-flex items-center gap-2">
-                                <CheckCircle2 className="w-4 h-4 text-blue-300" />
+                                <CheckCircle2 className="workspace-icon w-4 h-4" />
                                 Status
                             </span>
                         </TableHead>
                         <TableHead>
                             <span className="inline-flex items-center gap-2">
-                                <FileText className="w-4 h-4 text-blue-300" />
+                                <FileText className="workspace-icon w-4 h-4" />
                                 Resume
                             </span>
                         </TableHead>
                         <TableHead>
                             <span className="inline-flex items-center gap-2">
-                                <Calendar className="w-4 h-4 text-blue-300" />
+                                <Calendar className="workspace-icon w-4 h-4" />
                                 Date
                             </span>
                         </TableHead>
                         <TableHead className="text-right">
                             <span className="inline-flex items-center gap-2 justify-end">
-                                <MoreHorizontal className="w-4 h-4 text-blue-300" />
+                                <MoreHorizontal className="workspace-icon w-4 h-4" />
                                 Action
                             </span>
                         </TableHead>
@@ -111,7 +111,7 @@ const ApplicantsTable = ({ onUpdated }) => {
                 <TableBody>
                     {
                         applicationList.map((item) => (
-                            <TableRow key={item._id} className="hover:bg-transparent">
+                            <TableRow key={item._id} className="text-black hover:bg-[rgba(91,76,202,0.06)]">
                                 <TableCell className="font-medium">{item?.atsRank || '-'}</TableCell>
                                 <TableCell className="font-medium">{item?.fullName || item?.applicant?.fullname}</TableCell>
                                 <TableCell>{item?.email || item?.applicant?.email}</TableCell>
@@ -119,14 +119,14 @@ const ApplicantsTable = ({ onUpdated }) => {
                                 <TableCell>
                                     <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-semibold ${
                                         typeof item?.atsScore === "number" && item.atsScore >= 70
-                                            ? "bg-emerald-500/15 text-emerald-300 border-emerald-400/20"
-                                            : "bg-slate-500/15 text-slate-300 border-slate-400/20"
+                                            ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                                            : "bg-[rgba(91,76,202,0.08)] text-black border-[rgba(91,76,202,0.18)]"
                                     }`}>
                                         {item?.atsScore ?? 'NA'}
                                     </span>
                                 </TableCell>
                                 <TableCell className="max-w-xs" title={item?.atsExplanation || ''}>
-                                    <p className="line-clamp-2 text-slate-300">
+                                    <p className="line-clamp-2 workspace-muted">
                                         {item?.atsExplanation ? item.atsExplanation : 'Not available yet. Evidence scoring is still running.'}
                                     </p>
                                     {item?.atsBreakdown?.matchedSkills?.length ? (
@@ -141,10 +141,10 @@ const ApplicantsTable = ({ onUpdated }) => {
                                     ) : null}
                                 </TableCell>
                                 <TableCell className="max-w-sm">
-                                    <p className="text-xs text-slate-300 line-clamp-2">
+                                    <p className="text-xs workspace-muted line-clamp-2">
                                         Skills: {(item?.resumeSkills?.length ? item.resumeSkills : item?.applicant?.profile?.skills || []).slice(0, 6).join(", ") || "NA"}
                                     </p>
-                                    <p className="text-xs text-slate-400 mt-1">
+                                    <p className="text-xs text-black mt-1">
                                         Exp: {item?.resumeExperience || item?.applicant?.profile?.experience || "NA"} | Strengths: {item?.resumeStrengths || item?.applicant?.profile?.strengths || "NA"} | Improvement: {item?.resumeWeakness || item?.applicant?.profile?.weakness || "NA"}
                                     </p>
                                 </TableCell>
@@ -156,11 +156,11 @@ const ApplicantsTable = ({ onUpdated }) => {
                                 <TableCell>
                                     {
                                         item?.resumeFileId ? (
-                                            <a className="text-blue-600 cursor-pointer" href={`${APPLICATION_API_END_POINT}/resume/${item?.resumeFileId}`} target="_blank" rel="noopener noreferrer">{item?.resumeOriginalName || 'Resume'}</a>
+                                            <a className="text-black hover:text-black cursor-pointer font-medium" href={`${APPLICATION_API_END_POINT}/resume/${item?.resumeFileId}`} target="_blank" rel="noopener noreferrer">{item?.resumeOriginalName || 'Resume'}</a>
                                         ) : item?.applicant?.profile?.resumeFileId ? (
-                                            <a className="text-blue-600 cursor-pointer" href={`${USER_API_END_POINT}/resume/${item?.applicant?.profile?.resumeFileId}`} target="_blank" rel="noopener noreferrer">{item?.applicant?.profile?.resumeOriginalName || 'Resume'}</a>
+                                            <a className="text-black hover:text-black cursor-pointer font-medium" href={`${USER_API_END_POINT}/resume/${item?.applicant?.profile?.resumeFileId}`} target="_blank" rel="noopener noreferrer">{item?.applicant?.profile?.resumeOriginalName || 'Resume'}</a>
                                         ) : item?.applicant?.profile?.resume ? (
-                                            <a className="text-blue-600 cursor-pointer" href={item?.applicant?.profile?.resume} target="_blank" rel="noopener noreferrer">{item?.applicant?.profile?.resumeOriginalName || 'Resume'}</a>
+                                            <a className="text-black hover:text-black cursor-pointer font-medium" href={item?.applicant?.profile?.resume} target="_blank" rel="noopener noreferrer">{item?.applicant?.profile?.resumeOriginalName || 'Resume'}</a>
                                         ) : (
                                             <span>NA</span>
                                         )
@@ -170,7 +170,7 @@ const ApplicantsTable = ({ onUpdated }) => {
                                 <TableCell className="text-right cursor-pointer">
                                     <Popover>
                                         <PopoverTrigger>
-                                            <MoreHorizontal />
+                                            <MoreHorizontal className="text-black" />
                                         </PopoverTrigger>
                                         <PopoverContent className="w-32">
                                             {

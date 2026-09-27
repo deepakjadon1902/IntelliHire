@@ -128,23 +128,23 @@ const PostJob = () => {
     }, [companies, input.companyId]);
 
     return (
-        <div className="min-h-screen bg-[#0a0a0a] text-white">
+        <div className="workspace-page">
             <Navbar />
             <div className='max-w-5xl mx-auto px-4 sm:px-6 py-10'>
-                <form onSubmit = {submitHandler} className='p-6 sm:p-8 border border-white/10 bg-gradient-to-br from-[#111827] via-[#0f172a] to-[#0b1324] shadow-[0_30px_80px_rgba(0,0,0,0.45)] rounded-3xl'>
+                <form onSubmit = {submitHandler} className='workspace-panel p-6 sm:p-8'>
                     <div className="mb-7">
                         <h1 className="text-2xl font-semibold flex items-center gap-2">
-                            <BriefcaseBusiness className="w-6 h-6 text-blue-400" />
+                            <BriefcaseBusiness className="w-6 h-6 workspace-icon" />
                             {isEditMode ? "Refine the Role" : "Create a Role Candidates Trust"}
                         </h1>
-                        <p className="text-sm text-slate-300 mt-1">
+                        <p className="text-sm workspace-copy mt-1">
                             {isEditMode ? "Improve clarity so the right talent opts in." : "Clear role details help serious candidates self‑select and apply."}
                         </p>
                     </div>
                     <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
                         <div>
-                            <Label className="text-slate-200 flex items-center gap-2">
-                                <BriefcaseBusiness className="w-4 h-4 text-blue-300" />
+                            <Label className="workspace-copy flex items-center gap-2">
+                                <BriefcaseBusiness className="w-4 h-4 workspace-icon" />
                                 Title
                             </Label>
                             <Input
@@ -152,12 +152,12 @@ const PostJob = () => {
                                 name="title"
                                 value={input.title}
                                 onChange={changeEventHandler}
-                                className="my-1 border-white/20 bg-white/5 text-white"
+                                className="my-1 workspace-input"
                             />
                         </div>
                         <div>
-                            <Label className="text-slate-200 flex items-center gap-2">
-                                <FileText className="w-4 h-4 text-blue-300" />
+                            <Label className="workspace-copy flex items-center gap-2">
+                                <FileText className="w-4 h-4 workspace-icon" />
                                 Description
                             </Label>
                             <Input
@@ -165,12 +165,12 @@ const PostJob = () => {
                                 name="description"
                                 value={input.description}
                                 onChange={changeEventHandler}
-                                className="my-1 border-white/20 bg-white/5 text-white"
+                                className="my-1 workspace-input"
                             />
                         </div>
                         <div>
-                            <Label className="text-slate-200 flex items-center gap-2">
-                                <ListChecks className="w-4 h-4 text-blue-300" />
+                            <Label className="workspace-copy flex items-center gap-2">
+                                <ListChecks className="w-4 h-4 workspace-icon" />
                                 Requirements
                             </Label>
                             <Input
@@ -178,12 +178,12 @@ const PostJob = () => {
                                 name="requirements"
                                 value={input.requirements}
                                 onChange={changeEventHandler}
-                                className="my-1 border-white/20 bg-white/5 text-white"
+                                className="my-1 workspace-input"
                             />
                         </div>
                         <div>
-                            <Label className="text-slate-200 flex items-center gap-2">
-                                <DollarSign className="w-4 h-4 text-blue-300" />
+                            <Label className="workspace-copy flex items-center gap-2">
+                                <DollarSign className="w-4 h-4 workspace-icon" />
                                 Salary
                             </Label>
                             <Input
@@ -191,12 +191,12 @@ const PostJob = () => {
                                 name="salary"
                                 value={input.salary}
                                 onChange={changeEventHandler}
-                                className="my-1 border-white/20 bg-white/5 text-white"
+                                className="my-1 workspace-input"
                             />
                         </div>
                         <div>
-                            <Label className="text-slate-200 flex items-center gap-2">
-                                <MapPin className="w-4 h-4 text-blue-300" />
+                            <Label className="workspace-copy flex items-center gap-2">
+                                <MapPin className="w-4 h-4 workspace-icon" />
                                 Location
                             </Label>
                             <Input
@@ -204,12 +204,12 @@ const PostJob = () => {
                                 name="location"
                                 value={input.location}
                                 onChange={changeEventHandler}
-                                className="my-1 border-white/20 bg-white/5 text-white"
+                                className="my-1 workspace-input"
                             />
                         </div>
                         <div>
-                            <Label className="text-slate-200 flex items-center gap-2">
-                                <Clock className="w-4 h-4 text-blue-300" />
+                            <Label className="workspace-copy flex items-center gap-2">
+                                <Clock className="w-4 h-4 workspace-icon" />
                                 Job Type
                             </Label>
                             <Input
@@ -217,12 +217,12 @@ const PostJob = () => {
                                 name="jobType"
                                 value={input.jobType}
                                 onChange={changeEventHandler}
-                                className="my-1 border-white/20 bg-white/5 text-white"
+                                className="my-1 workspace-input"
                             />
                         </div>
                         <div>
-                            <Label className="text-slate-200 flex items-center gap-2">
-                                <Users className="w-4 h-4 text-blue-300" />
+                            <Label className="workspace-copy flex items-center gap-2">
+                                <Users className="w-4 h-4 workspace-icon" />
                                 Experience Level
                             </Label>
                             <Input
@@ -230,12 +230,12 @@ const PostJob = () => {
                                 name="experience"
                                 value={input.experience}
                                 onChange={changeEventHandler}
-                                className="my-1 border-white/20 bg-white/5 text-white"
+                                className="my-1 workspace-input"
                             />
                         </div>
                         <div>
-                            <Label className="text-slate-200 flex items-center gap-2">
-                                <Users className="w-4 h-4 text-blue-300" />
+                            <Label className="workspace-copy flex items-center gap-2">
+                                <Users className="w-4 h-4 workspace-icon" />
                                 No of Position
                             </Label>
                             <Input
@@ -243,18 +243,18 @@ const PostJob = () => {
                                 name="position"
                                 value={input.position}
                                 onChange={changeEventHandler}
-                                className="my-1 border-white/20 bg-white/5 text-white"
+                                className="my-1 workspace-input"
                             />
                         </div>
                         {
                             companies.length > 0 && (
                                 <div className="sm:col-span-2 space-y-2">
-                                    <Label className="text-slate-200 flex items-center gap-2">
-                                        <Building2 className="w-4 h-4 text-blue-300" />
+                                    <Label className="workspace-copy flex items-center gap-2">
+                                        <Building2 className="w-4 h-4 workspace-icon" />
                                         Company
                                     </Label>
                                     <Select value={selectedCompanyValue || undefined} onValueChange={selectChangeHandler} disabled={prefillLoading}>
-                                        <SelectTrigger className="border-white/20 bg-white/5 text-white">
+                                        <SelectTrigger className="workspace-input">
                                             <SelectValue placeholder="Select a Company" />
                                         </SelectTrigger>
                                         <SelectContent>
@@ -275,13 +275,13 @@ const PostJob = () => {
                         }
                     </div> 
                     {
-                        loading ? <Button className="w-full mt-6 bg-[#1d4ed8] hover:bg-[#1e40af] text-white" disabled> <Loader2 className='mr-2 h-4 w-4 animate-spin' /> Please wait </Button> : <Button type="submit" className="w-full mt-6 bg-[#1d4ed8] hover:bg-[#1e40af] text-white" disabled={prefillLoading}>{isEditMode ? "Update Job" : "Post New Job"}</Button>
+                        loading ? <Button className="w-full mt-6 workspace-primary" disabled> <Loader2 className='mr-2 h-4 w-4 animate-spin' /> Please wait </Button> : <Button type="submit" className="w-full mt-6 workspace-primary" disabled={prefillLoading}>{isEditMode ? "Update Job" : "Post New Job"}</Button>
                     }
                     {
                         companies.length === 0 && <p className='text-xs text-rose-300 font-semibold text-center my-3'>Please register a company first before posting jobs.</p>
                     }
                     {
-                        isEditMode && prefillLoading && <p className='text-xs text-slate-300 font-medium text-center my-3'>Loading job details...</p>
+                        isEditMode && prefillLoading && <p className='text-xs workspace-copy font-medium text-center my-3'>Loading job details...</p>
                     }
                 </form>
             </div>

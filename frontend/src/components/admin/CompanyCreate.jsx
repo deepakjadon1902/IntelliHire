@@ -43,39 +43,39 @@ const CompanyCreate = () => {
         }
     }
     return (
-        <div className="min-h-screen bg-[#0a0a0a] text-white">
+        <div className="workspace-page">
             <Navbar />
             <div className='max-w-3xl mx-auto px-4 sm:px-6 py-10'>
-                <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-[#111827] via-[#0f172a] to-[#0b1324] p-6 sm:p-8 shadow-[0_30px_80px_rgba(0,0,0,0.45)]">
-                <Button variant="outline" onClick={() => navigate("/admin/companies")} className="mb-6 border-white/20 bg-white/5 text-white hover:bg-white/10">
+                <div className="workspace-panel p-6 sm:p-8">
+                <Button variant="outline" onClick={() => navigate("/admin/companies")} className="mb-6 workspace-secondary">
                     <ArrowLeft className="w-4 h-4 mr-2" />
                     Back to Companies
                 </Button>
                 <div className='mb-8'>
                     <h1 className='font-semibold text-2xl flex items-center gap-2'>
-                        <Building2 className="w-6 h-6 text-blue-400" />
+                        <Building2 className="w-6 h-6 workspace-icon" />
                         Create Your Hiring Brand
                     </h1>
-                    <p className='text-slate-300 mt-2'>Start with a clean company profile so candidates see your mission, culture, and credibility.</p>
+                    <p className='workspace-copy mt-2'>Start with a clean company profile so candidates see your mission, culture, and credibility.</p>
                 </div>
 
-                <Label className="text-slate-200 flex items-center gap-2">
-                    <Building2 className="w-4 h-4 text-blue-300" />
+                <Label className="workspace-copy flex items-center gap-2">
+                    <Building2 className="w-4 h-4 workspace-icon" />
                     Company Name
                 </Label>
                 <div className="relative my-2">
-                    <Building2 className="w-4 h-4 text-blue-300/80 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <Building2 className="w-4 h-4 workspace-icon absolute left-3 top-1/2 -translate-y-1/2" />
                     <Input
                         type="text"
-                        className="border-white/20 bg-white/5 text-white placeholder:text-slate-400 pl-10"
+                        className="workspace-input pl-10"
                         placeholder="IntelliHire, Microsoft, Acme Labs..."
                         value={companyName}
                         onChange={(e) => setCompanyName(e.target.value)}
                     />
                 </div>
                 <div className='flex items-center justify-end gap-2 mt-8'>
-                    <Button variant="outline" onClick={() => navigate("/admin/companies")} className="border-white/20 bg-white/5 text-white hover:bg-white/10">Cancel</Button>
-                    <Button onClick={registerNewCompany} disabled={loading} className="bg-[#1d4ed8] hover:bg-[#1e40af] text-white">
+                    <Button variant="outline" onClick={() => navigate("/admin/companies")} className="workspace-secondary">Cancel</Button>
+                    <Button onClick={registerNewCompany} disabled={loading} className="workspace-primary">
                         {loading ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Creating...</> : "Continue"}
                     </Button>
                 </div>
